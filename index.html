@@ -5134,7 +5134,7 @@ em.ok{background:rgba(91,227,138,.15)!important;color:#5be38a!important}em.warn{
     <div class="footer-col"><h4>BCA</h4><ul><li><a onclick="go('method')">The Method</a></li><li><a onclick="go('about')">Meet the Team</a></li><li><a onclick="go('unlock')">Begin the BCA Pathway</a></li><li><a onclick="go('faq')">FAQ</a></li><li><a onclick="go('contact')">Contact</a></li><li><a onclick="go('members')">Athlete Login</a></li><li><a onclick="go('app')">Get the BCA App</a></li><li><a onclick="go('privacy')">Privacy Policy</a></li><li><a onclick="go('terms')">Booking Terms</a></li></ul></div>
     <div class="footer-col"><h4>Contact</h4><ul><li><a href="https://wa.me/447818260920" target="_blank">&#128172; 07818 260920</a></li><li><a href="mailto:ben@bencullenathletics.co.uk?subject=Enquiry%20from%20BCA%20Website&body=Hi%20BCA%2C%20I%27d%20like%20to%20find%20out%20more.">ben@bencullenathletics.co.uk</a></li><li><a href="https://instagram.com/bencullenathletics" target="_blank">@bencullenathletics</a></li></ul></div>
   </div>
-  <div class="footer-bottom"><p>&copy; 2026 Ben Cullen Athletics Ltd. Registered in England and Wales, company no. 17567878. ICO registration no. ZC316058. <span id="bcaVer" style="opacity:.55">Site v58 &middot; 19 Dec 2026</span></p><p>SAQ Certified &bull; 30 Years In Sport &bull; Cobham, Surrey</p></div>
+  <div class="footer-bottom"><p>&copy; 2026 Ben Cullen Athletics Ltd. Registered in England and Wales, company no. 17567878. ICO registration no. ZC316058. <span id="bcaVer" style="opacity:.55">Site v58.1 &middot; 19 Dec 2026</span></p><p>SAQ Certified &bull; 30 Years In Sport &bull; Cobham, Surrey</p></div>
 </footer>
 
 <script>
@@ -14081,7 +14081,7 @@ body.has-bt:not(.c50-coach):not(.kid-on).big52 #page-members{overflow-x:clip}
   function wrapCoach(){
     if(typeof vzCoachHtml!=='function' || vzCoachHtml.__p56) return;
     var oV=vzCoachHtml; window.vzCoachHtml=function(){ var h=oV.apply(this,arguments);
-      try{ var a=bcaCoach&&bcaCoach.current; if(h&&a){ if(!ed||ed.id!==a.athleteId) load(a); h+=edHtml(); } }catch(e){}
+      try{ var a=bcaCoach&&bcaCoach.current; if(h&&a){ if(!ed||ed.id!==a.athleteId) load(a); var _i=h.lastIndexOf('</div>'); h=_i>0?h.slice(0,_i)+edHtml()+h.slice(_i):h+edHtml(); } }catch(e){}
       return h; }; window.vzCoachHtml.__p56=1; for(var k in oV){ if(/^__p/.test(k)) window.vzCoachHtml[k]=oV[k]; }
   }
   function boot(){ wrapHome(); wrapCoach(); }
@@ -14623,7 +14623,7 @@ body.has-bt:not(.c50-coach):not(.kid-on).big52 #page-members{overflow-x:clip}
   function wrapCoach(){
     if(typeof vzCoachHtml!=='function'||vzCoachHtml.__p58) return;
     var oV=vzCoachHtml; window.vzCoachHtml=function(){ var h=oV.apply(this,arguments);
-      try{ var a=bcaCoach&&bcaCoach.current; if(h&&a){ if((!E||E.id!==a.athleteId)&&LID!==a.athleteId){ E=null; LID=a.athleteId; cLoad(a.athleteId); } h+=cHtml(); } }catch(e){}
+      try{ var a=bcaCoach&&bcaCoach.current; if(h&&a){ if((!E||E.id!==a.athleteId)&&LID!==a.athleteId){ E=null; LID=a.athleteId; cLoad(a.athleteId); } var _i=h.lastIndexOf('</div>'); h=_i>0?h.slice(0,_i)+cHtml()+h.slice(_i):h+cHtml(); } }catch(e){}
       return h; }; window.vzCoachHtml.__p58=1; for(var k in oV){ if(/^__p/.test(k)) window.vzCoachHtml[k]=oV[k]; }
   }
   function boot(){ wrapHome(); wrapCoach(); }
