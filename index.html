@@ -5134,7 +5134,7 @@ em.ok{background:rgba(91,227,138,.15)!important;color:#5be38a!important}em.warn{
     <div class="footer-col"><h4>BCA</h4><ul><li><a onclick="go('method')">The Method</a></li><li><a onclick="go('about')">Meet the Team</a></li><li><a onclick="go('unlock')">Begin the BCA Pathway</a></li><li><a onclick="go('faq')">FAQ</a></li><li><a onclick="go('contact')">Contact</a></li><li><a onclick="go('members')">Athlete Login</a></li><li><a onclick="go('app')">Get the BCA App</a></li><li><a onclick="go('privacy')">Privacy Policy</a></li><li><a onclick="go('terms')">Booking Terms</a></li></ul></div>
     <div class="footer-col"><h4>Contact</h4><ul><li><a href="https://wa.me/447818260920" target="_blank">&#128172; 07818 260920</a></li><li><a href="mailto:ben@bencullenathletics.co.uk?subject=Enquiry%20from%20BCA%20Website&body=Hi%20BCA%2C%20I%27d%20like%20to%20find%20out%20more.">ben@bencullenathletics.co.uk</a></li><li><a href="https://instagram.com/bencullenathletics" target="_blank">@bencullenathletics</a></li></ul></div>
   </div>
-  <div class="footer-bottom"><p>&copy; 2026 Ben Cullen Athletics Ltd. Registered in England and Wales, company no. 17567878. ICO registration no. ZC316058. <span id="bcaVer" style="opacity:.55">Site v68 &middot; 20 Dec 2026</span></p><p>SAQ Certified &bull; 30 Years In Sport &bull; Cobham, Surrey</p></div>
+  <div class="footer-bottom"><p>&copy; 2026 Ben Cullen Athletics Ltd. Registered in England and Wales, company no. 17567878. ICO registration no. ZC316058. <span id="bcaVer" style="opacity:.55">Site v69 &middot; 20 Dec 2026</span></p><p>SAQ Certified &bull; 30 Years In Sport &bull; Cobham, Surrey</p></div>
 </footer>
 
 <script>
@@ -15359,6 +15359,9 @@ nav.bt-bar .bt-book .bt-bk-ic{width:42px;height:42px;border-radius:50%;backgroun
 .v-fwin{display:none}
 /* The "Get the BCA app icon" tip: smaller, and below the sessions */
 #bcaTip.b62-low{margin:14px 0 0;padding:10px 12px;font-size:.78rem}
+/* Phase 69: iPhone - keep the bottom menu pinned. While the keyboard or a picker is open, iOS moves fixed bars up the page, so hide it until typing ends. */
+.bt-bar{-webkit-transform:translateZ(0);transform:translateZ(0)}
+body.kb-open .bt-bar{visibility:hidden !important}
 </style>
 <script id="bca-p62-js">
 (function(){
@@ -15372,6 +15375,13 @@ nav.bt-bar .bt-book .bt-bk-ic{width:42px;height:42px;border-radius:50%;backgroun
   }
   new MutationObserver(function(){ if(t) return; t=setTimeout(function(){ t=null; run(); },300); }).observe(document.documentElement,{childList:true,subtree:true});
   if(document.readyState!=='loading') run(); else document.addEventListener('DOMContentLoaded',run);
+  /* Phase 69: hide the bottom menu while typing (keyboard or picker open), show it again after */
+  var kt=null;
+  function typing(e){ return e&&e.matches&&e.matches('input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]),select,textarea,[contenteditable="true"]'); }
+  document.addEventListener('focusin',function(e){ if(typing(e.target)){ clearTimeout(kt); document.body.classList.add('kb-open'); } });
+  document.addEventListener('focusout',function(){ clearTimeout(kt); kt=setTimeout(function(){ if(!typing(document.activeElement)) document.body.classList.remove('kb-open'); },250); });
+  if(window.visualViewport) window.visualViewport.addEventListener('resize',function(){ var open=window.visualViewport.height<window.innerHeight*0.75;
+    if(!open&&!typing(document.activeElement)) document.body.classList.remove('kb-open'); });
 })();
 </script>
 <!-- /p62 -->
