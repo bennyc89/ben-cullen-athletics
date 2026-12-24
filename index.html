@@ -5193,7 +5193,7 @@ em.ok{background:rgba(91,227,138,.15)!important;color:#5be38a!important}em.warn{
     <div class="footer-col"><h4>BCA</h4><ul><li><a onclick="go('method')">The Method</a></li><li><a onclick="go('about')">Meet the Team</a></li><li><a onclick="go('unlock')">Begin the BCA Pathway</a></li><li><a onclick="go('faq')">FAQ</a></li><li><a onclick="go('contact')">Contact</a></li><li><a onclick="go('members')">Athlete Login</a></li><li><a onclick="go('app')">Get the BCA App</a></li><li><a onclick="go('privacy')">Privacy Policy</a></li><li><a onclick="go('terms')">Booking Terms</a></li></ul></div>
     <div class="footer-col"><h4>Contact</h4><ul><li><a href="https://wa.me/447818260920" target="_blank">&#128172; 07818 260920</a></li><li><a href="mailto:ben@bencullenathletics.co.uk?subject=Enquiry%20from%20BCA%20Website&body=Hi%20BCA%2C%20I%27d%20like%20to%20find%20out%20more.">ben@bencullenathletics.co.uk</a></li><li><a href="https://instagram.com/bencullenathletics" target="_blank">@bencullenathletics</a></li></ul></div>
   </div>
-  <div class="footer-bottom"><p>&copy; 2026 Ben Cullen Athletics Ltd. Registered in England and Wales, company no. 17567878. ICO registration no. ZC316058. <span id="bcaVer" style="opacity:.55">Site v78 &middot; 23 Dec 2026</span></p><p>SAQ Certified &bull; 30 Years In Sport &bull; Cobham, Surrey</p></div>
+  <div class="footer-bottom"><p>&copy; 2026 Ben Cullen Athletics Ltd. Registered in England and Wales, company no. 17567878. ICO registration no. ZC316058. <span id="bcaVer" style="opacity:.55">Site v79 &middot; 24 Dec 2026</span></p><p>SAQ Certified &bull; 30 Years In Sport &bull; Cobham, Surrey</p></div>
 </footer>
 
 <script>
@@ -14353,6 +14353,8 @@ nav.bt-bar .bt-book .bt-bk-ic{width:42px;height:42px;border-radius:50%;backgroun
 #b57s .b76 .b66-chk,#b57s .b76 .b72-note{text-align:center}
 .b76-tile:last-child:nth-child(odd){grid-column:1/-1}
 #b57s .b76 .b66-link{text-align:center;margin:6px auto!important}
+.b80-q{text-align:center;margin:10px 0 2px;font:800 12.5px 'DM Sans',sans-serif;letter-spacing:1px;color:#a9a9a2;text-transform:uppercase}
+.b76-sum .b80-use{display:block;font-style:normal;color:#7be495;font-weight:700;font-size:13px;margin-top:8px}
 .b72-mvbar{background:#2b2410;border:1px solid #6b5a14;border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:13.5px;color:#ffe680}.b72-mvbar a{color:#fff;text-decoration:underline;cursor:pointer;margin-left:4px}
 /* Phase 70: pick the kind of session */
 .b70-k{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px}.b70-k span{width:100%;font:800 12px 'DM Sans',system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#a9a698}
@@ -14563,7 +14565,7 @@ nav.bt-bar .bt-book .bt-bk-ic{width:42px;height:42px;border-radius:50%;backgroun
   window.bcaB57Close=function(){ var s=document.getElementById('b57s'); if(s) s.remove(); document.body.style.overflow=''; S.move=null; };
   window.bcaB57Open=function(kid,grp){ if(!grp||grp==='classes'||grp==='carry') {}
     S.mode=grp==='classes'?'classes':grp==='carry'?'carry':'sessions'; if(grp==='classes'||grp==='carry') grp=''; S.cls={}; S.cu=null;
-    S.kid=kid||''; S.pick=null; S.svc=grp||''; S.step=grp?2:1; S.date=null; S.buy=false; var s=sheet(); document.body.style.overflow='hidden';
+    S.kid=kid||''; S.pick=null; S.len=0; S.svc=grp||''; S.step=grp?2:1; S.date=null; S.buy=false; var s=sheet(); document.body.style.overflow='hidden';
     s.innerHTML='<div class="in"><div class="top"><div class="b57-k">BCA</div><button class="x" onclick="bcaB57Close()" aria-label="Close">&times;</button></div><h2>Book a session</h2><p class="sub">Loading available times&hellip;</p></div>';
     load(true).then(draw);
   };
@@ -14650,12 +14652,14 @@ nav.bt-bar .bt-book .bt-bk-ic{width:42px;height:42px;border-radius:50%;backgroun
     if(w<=1){ n.textContent=''; if(go&&!hrs&&!mem) go.innerHTML='Book &middot; '+esc(x.price); if(a) a.style.display=''; return; }
     if(a) a.style.display='none';
     if(mem){ n.textContent='Covered by your membership in the months you have paid for. Any later weeks are kept for you until 7 days before, ready for when you renew.'; if(go) go.textContent='Reserve '+w+' weeks'; return; }
-    var cov=Math.min(hrs,w), rest=w-cov;
+    var cov=Math.min(Math.floor(hrs/hrsOf(x)+1e-9),w), rest=w-cov;
     n.textContent=(cov?cov+' week'+(cov>1?'s':'')+' confirmed from your hours. ':'')+(rest?rest+' week'+(rest>1?'s':'')+' kept for you: no other family can book them. Top up with hours or a membership and they confirm automatically. Each one is kept until 7 days before.':'');
     if(go) go.textContent='Reserve '+w+' weeks'; };
+  function hrsOf(x){ return Math.max(1,Math.round((x&&x.minutes||60)/15))/4; }
+  function hrsTxt(h){ return (Math.round(h*100)/100)+' hour'+(h===1?'':'s'); }
   function cover(me,x){ if(!me) return '';
-    if(x.service==='tennis') return me.tennisHours>0?'hours':'';
-    if(me.athleticsHours>0) return 'hours';
+    if(x.service==='tennis') return me.tennisHours>=hrsOf(x)?'hours':'';
+    if(me.athleticsHours>=hrsOf(x)) return 'hours';
     if(me.membership&&(me.membership.months||[]).indexOf(x.when.slice(0,7))>=0) return 'membership';
     return ''; }
   window.bcaB57Kid=function(k){ S.kid=k; S.pick=null; draw(); };
@@ -14680,12 +14684,13 @@ nav.bt-bar .bt-book .bt-bk-ic{width:42px;height:42px;border-radius:50%;backgroun
   window.bcaB57Svc=function(k){ S.svc=k; S.pick=null; S.step=2; S.date=null; draw(); var e=document.getElementById('b57s'); if(e) e.scrollTo(0,0); };
   window.bcaB57Date=function(k){ S.date=k; S.pick=null; draw(); };
   window.bcaB57Pick=function(i){ S.pick=i; draw(); var e=document.getElementById('b57s'); if(e) e.scrollTo(0,0); };
-  function list(){ var d=S.data||{}; return (d.slots||[]).filter(function(x){ return (!S.svc||x.service===S.svc||(S.svc==='athletics'&&x.service!=='tennis'))&&(!S.coach||x.coach===S.coach); }); }
+  function list(){ var d=S.data||{}; return (d.slots||[]).filter(function(x){ return (!S.svc||x.service===S.svc||(S.svc==='athletics'&&x.service!=='tennis'))&&(!S.coach||x.coach===S.coach)&&(!S.len||x.minutes===S.len); }); }
   window.bcaB57Coach=function(c){ S.coach=c; S.pick=null; draw(); };
   window.bcaB57CoachI=function(i){ bcaB57Coach((S.cos||[])[i]||''); };
   /* Phase 76: booking in 3 clear steps - What, When, Book */
   var ICON={tennis:'&#127934;',speed:'&#9889;',fitness:'&#128170;',online:'&#128187;',assessment:'&#128203;'};
   function stepBar(n){ return '<div class="b76-st">'+['What','When','Book'].map(function(t,i){ return '<span class="'+(i+1===n?'on':i+1<n?'done':'')+'"><i>'+(i+1<n?'&#10003;':i+1)+'</i>'+t+'</span>'; }).join('<b></b>')+'</div>'; }
+  window.bcaB80Len=function(n){ S.len=n||0; S.pick=null; draw(); };
   window.bcaB76Back=function(){ if(S.pick!==null){ S.pick=null; } else { S.step=1; S.svc=''; S.move=null; } draw(); var e=document.getElementById('b57s'); if(e) e.scrollTo(0,0); };
   function draw(){
     var s=document.getElementById('b57s'); if(!s) return; var d=S.data;
@@ -14725,6 +14730,8 @@ nav.bt-bar .bt-book .bt-bk-ic{width:42px;height:42px;border-radius:50%;backgroun
     if(step===2){
       h+='<h2>Pick a time</h2><p class="sub b76-for">'+esc(S.svc==='athletics'?'Speed & fitness':(SHORT[S.svc]||(d.services||{})[S.svc]||'Any session'))+(me&&kids.length>1?' &middot; for '+esc(me.firstName):'')+'</p>';
       var CO={}; all.forEach(function(x){ if(x.coach&&(!S.svc||x.service===S.svc||(S.svc==='athletics'&&x.service!=='tennis'))) CO[x.coach]=1; }); var cos=Object.keys(CO); S.cos=cos;
+      var LN={}; all.forEach(function(x){ if(!S.svc||x.service===S.svc||(S.svc==='athletics'&&x.service!=='tennis')) LN[x.minutes]=1; }); var lens=Object.keys(LN).map(Number).sort(function(a,b){ return a-b; });
+      if(lens.length>1) h+='<p class="b80-q">How long?</p><div class="b57-ch b76-c b80-len"><button class="'+(S.len?'':'on')+'" onclick="bcaB80Len(0)">Any</button>'+lens.map(function(n){ return '<button class="'+(S.len===n?'on':'')+'" onclick="bcaB80Len('+n+')">'+(n===90?'1&frac12; hours':n===60?'1 hour':n+' min')+'</button>'; }).join('')+'</div>';
       if(cos.length>1) h+='<div class="b57-ch b57-co b76-c"><button class="'+(S.coach?'':'on')+'" onclick="bcaB57Coach(\'\')">Any coach</button>'+cos.map(function(c,i){ return '<button class="'+(S.coach===c?'on':'')+'" onclick="bcaB57CoachI('+i+')">'+esc(c.split(' ')[0])+'</button>'; }).join('')+'</div>';
       if(!L.length) h+='<p class="sub" style="text-align:center">No open times in the next 4 weeks. Message your coach and we&rsquo;ll find one.</p>';
     }
@@ -14748,7 +14755,7 @@ nav.bt-bar .bt-book .bt-bk-ic{width:42px;height:42px;border-radius:50%;backgroun
     });
     if(step===3){
       var x=L[S.pick];
-      h+='<h2>Check and book</h2><div class="b76-sum"><i>'+(ICON[x.service]||'&#11088;')+'</i><b>'+esc(x.serviceLabel)+'</b><span>'+esc(dayLbl(x.when))+' &middot; '+esc(x.when.slice(11,16))+'</span><small>'+esc(x.venue)+' &middot; with '+esc(x.coach)+' &middot; '+x.minutes+' min'+(me?' &middot; for '+esc(me.firstName):'')+'</small></div>';
+      h+='<h2>Check and book</h2><div class="b76-sum"><i>'+(ICON[x.service]||'&#11088;')+'</i><b>'+esc(x.serviceLabel)+'</b><span>'+esc(dayLbl(x.when))+' &middot; '+esc(x.when.slice(11,16))+'</span><small>'+esc(x.venue)+' &middot; with '+esc(x.coach)+' &middot; '+x.minutes+' min'+(me?' &middot; for '+esc(me.firstName):'')+'</small>'+(cover(me,x)==='hours'?'<em class="b80-use">Uses '+hrsTxt(hrsOf(x))+' from your package</em>':'')+'</div>';
     }
     if(step===3){
       var x=L[S.pick], cov=cover(me,x), mx=d.maxWeeks||10, def=(S.wkDef==='all'||(me&&usual(x,me.athleteId)))?mx:1; S.wkDef=null;   /* Phase 72: any number of weeks - weeks beyond the hours are kept for them */
@@ -15228,6 +15235,7 @@ nav.bt-bar .bt-book .bt-bk-ic{width:42px;height:42px;border-radius:50%;backgroun
 #c59s .hint{font-size:13px;color:#8f8f88;margin-top:6px}
 .k59-help{background:#151514;border:1px solid #2a2a27;border-radius:12px;padding:10px 12px;font-size:13.5px;color:#cfcfc8;margin:0 0 10px}
 .k59-help b{color:#FFE000}
+.k80{margin-top:12px;border-top:1px solid #2c2c28;padding-top:10px}.k80-l{margin:8px 0 6px;font-weight:800;font-size:12.5px;letter-spacing:1px;color:#a9a9a2;text-transform:uppercase}.k80-c{display:flex;gap:6px}.k80-c button{flex:1;background:#141413;border:1px solid #3a3a36;border-radius:10px;padding:10px 4px;color:#eee;font:700 13.5px 'DM Sans',sans-serif;cursor:pointer}.k80-c button.on{border-color:#FFE000;color:#FFE000;background:#221f0c}.k80-m{display:flex;gap:6px}.k80-m input{flex:1;min-width:0;background:#0d0d0c;border:1px solid #3a3a36;border-radius:10px;padding:9px;color:#fff;font-size:14px}.k80-m button{background:#FFE000;border:0;border-radius:10px;padding:0 14px;font-weight:800;cursor:pointer}
 </style>
 <script id="bca-p59-js">
 /* ===== Phase 59: the visual diary - every coach, real dates, tap to add or block time ===== */
@@ -15358,12 +15366,23 @@ nav.bt-bar .bt-book .bt-bk-ic{width:42px;height:42px;border-radius:50%;backgroun
   function sheet(h){ var s=document.getElementById('c59s'); if(!s){ s=document.createElement('div'); s.id='c59s'; s.setAttribute('role','dialog'); document.body.appendChild(s); } s.innerHTML='<div class="in"><button class="x" onclick="bcaK59Close()" aria-label="Close">&times;</button>'+h+'<div class="m" id="c59m" role="status"></div></div>'; }
   window.bcaK59Close=function(){ var s=document.getElementById('c59s'); if(s) s.remove(); };
   function msg(t,err){ var m=document.getElementById('c59m'); if(m){ m.className='m'+(err?' err':''); m.textContent=t; } }
+  /* Phase 80: the coach changes any booking - length or time - and the family is told; package hours follow */
+  function k80Edit(e){ var cur=(mins(e.end)-mins(e.start));
+    return '<div class="k80"><p class="k80-l">Length</p><div class="k80-c">'+[30,45,60,90].map(function(n){ return '<button class="'+(n===cur?'on':'')+'" onclick="bcaK80Len(\''+esc(e.bookingId)+'\','+n+')">'+n+' min</button>'; }).join('')+'</div>'+
+      '<p class="k80-l">Move to</p><div class="k80-m"><input type="date" id="k80d" value="'+esc(e.date)+'"><input type="time" id="k80t" step="900" value="'+esc(e.start)+'"><button onclick="bcaK80Move(\''+esc(e.bookingId)+'\')">Move</button></div>'+
+      '<p class="hint">The family gets a message straight away. Package hours update by themselves (90 min uses 1.5 hours).</p>'+
+      (e.kind!=='request'?'<div class="bt"><button onclick="bcaK80Cancel(\''+esc(e.bookingId)+'\')">Cancel booking</button></div>':'')+'</div>'; }
+  function k80Send(body){ msg('Saving…'); return bcaApiPost('/coach/bookings/amend',body).then(function(r){ if(r.__status===200){ msg(r.message||'Changed.'); setTimeout(function(){ bcaK59Close(); load(true).then(draw); },1100); } else msg(r.message||'Could not change it.',1); }); }
+  window.bcaK80Len=function(id,n){ k80Send({bookingId:id,minutes:n}); };
+  window.bcaK80Move=function(id){ var d=(document.getElementById('k80d')||{}).value, t=(document.getElementById('k80t')||{}).value; if(!d||!t){ msg('Pick a date and time.',1); return; } k80Send({bookingId:id,when:d+'T'+t}); };
+  window.bcaK80Cancel=function(id){ if(!confirm('Cancel this booking? The family will be told.')) return; bcaApiPost('/coach/bookings/cancel',{bookingId:id}).then(function(r){ msg(r.message||'Cancelled.'); setTimeout(function(){ bcaK59Close(); load(true).then(draw); },900); }); };
   window.bcaK59Ev=function(i){
     var e=(K.data.events||[])[i]; if(!e) return; var mine=e.coachSub===K.data.me, h='';
     if(e.kind==='booking'||e.kind==='request'){
       h='<h4>'+esc(e.title)+'</h4><p>'+esc(nice(e.date))+', '+esc(e.start)+' to '+esc(e.end)+'</p><p>'+esc(e.sub||'')+' &middot; with '+esc(cname(e.coachSub))+'</p>'+
         '<p>'+(e.kind==='request'?'<b style="color:#FFE000">Booked &middot; to pay</b>'+(e.price?' &middot; '+esc(e.price):'')+(e.invoice?' &middot; ref '+esc(e.invoice):''):'<b style="color:#7be495">Confirmed</b> &middot; '+({hours:'paid from their hours',membership:'part of their membership',session:'paid per session',coach:'booked by the coach'}[e.paidBy]||''))+'</p>'+
-        (e.kind==='request'?'<div class="bt"><button class="ok" onclick="bcaK59Pay(\''+esc(e.coachSub)+'\',\''+esc(e.bookingId)+'\')">Mark paid</button><button onclick="bcaK59No(\''+esc(e.coachSub)+'\',\''+esc(e.bookingId)+'\')">Cancel booking</button></div>':'');
+        (e.kind==='request'?'<div class="bt"><button class="ok" onclick="bcaK59Pay(\''+esc(e.coachSub)+'\',\''+esc(e.bookingId)+'\')">Mark paid</button><button onclick="bcaK59No(\''+esc(e.coachSub)+'\',\''+esc(e.bookingId)+'\')">Cancel booking</button></div>':'')+
+        (mine?k80Edit(e):'');
     } else if(e.kind==='class'){
       var cl=mine?classOf(e.classId):null;
       h='<h4>&#128101; '+esc(e.title)+'</h4><p>'+esc(nice(e.date))+' &middot; '+esc(e.start)+' to '+esc(e.end)+' &middot; '+esc(cname(e.coachSub))+'</p>'+
