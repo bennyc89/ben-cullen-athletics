@@ -2749,6 +2749,19 @@ em.ok{background:rgba(91,227,138,.15)!important;color:#5be38a!important}em.warn{
 .k79-pop{position:fixed;left:50%;top:40%;transform:translate(-50%,0);z-index:2100;color:#FFE000;font:800 34px 'DM Sans',sans-serif;text-shadow:0 4px 18px rgba(0,0,0,.5);animation:k79p .9s ease-out forwards;pointer-events:none}
 @keyframes k79p{0%{opacity:0;transform:translate(-50%,20px) scale(.8)}25%{opacity:1;transform:translate(-50%,0) scale(1.15)}100%{opacity:0;transform:translate(-50%,-60px) scale(1)}}
 </style>
+<style id="p82css">
+.p82{background:#141412;border:1px solid rgba(255,224,0,.28);border-radius:16px;padding:14px 16px;margin:0 0 12px;font-family:'DM Sans',system-ui,sans-serif}
+.p82-h{display:flex;align-items:center;justify-content:space-between}.p82-h b{color:#FFE000;font-size:12.5px;letter-spacing:1.2px}
+.p82-add{background:#FFE000;border:0;border-radius:999px;padding:7px 12px;font:800 13px 'DM Sans',sans-serif;cursor:pointer}
+.p82-big{display:flex;align-items:baseline;gap:8px;margin:6px 0 8px}.p82-big b{font:400 2.6rem 'Bebas Neue',sans-serif;color:#fff;line-height:1}.p82-big span{color:#cfcdc4;font-size:14px}
+.p82-p{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #2a2a27;padding:9px 0}.p82-p b{display:block;color:#fff;font-size:14px}.p82-p small{color:#a9a698;font-size:12.5px}
+.p82-p em{font-style:normal;font-weight:700}.p82-p em.ok{color:#7be495}.p82-p em.warn{color:#FFB84D}
+.p82-adj{display:flex;gap:6px}.p82-adj button{width:38px;height:34px;border-radius:9px;background:#1f1f1c;border:1px solid #3a3a36;color:#fff;font-weight:800;cursor:pointer}
+.p82-s{color:#a9a698;font-size:13.5px;margin:4px 0}
+.p82-f{border-top:1px solid #2a2a27;margin-top:8px;padding-top:10px}.p82-c{display:flex;gap:6px;margin-bottom:8px}.p82-c button{flex:1;background:#1b1b19;border:1px solid #3a3a36;border-radius:10px;padding:10px 4px;color:#eee;font:700 13.5px 'DM Sans',sans-serif;cursor:pointer}.p82-c button.on{border-color:#FFE000;color:#FFE000;background:#221f0c}
+.p82-f input#p82amt{width:100%;box-sizing:border-box;background:#0d0d0c;border:1px solid #3a3a36;border-radius:10px;padding:11px;color:#fff;font-size:15px;margin-bottom:8px}
+.p82-pd{display:block;color:#cfcdc4;font-size:14px;margin:2px 0 10px}.p82-f .co-btn{width:100%}.p82-done{margin:0 0 6px}
+</style>
 </head>
 <body>
 
@@ -5193,7 +5206,7 @@ em.ok{background:rgba(91,227,138,.15)!important;color:#5be38a!important}em.warn{
     <div class="footer-col"><h4>BCA</h4><ul><li><a onclick="go('method')">The Method</a></li><li><a onclick="go('about')">Meet the Team</a></li><li><a onclick="go('unlock')">Begin the BCA Pathway</a></li><li><a onclick="go('faq')">FAQ</a></li><li><a onclick="go('contact')">Contact</a></li><li><a onclick="go('members')">Athlete Login</a></li><li><a onclick="go('app')">Get the BCA App</a></li><li><a onclick="go('privacy')">Privacy Policy</a></li><li><a onclick="go('terms')">Booking Terms</a></li></ul></div>
     <div class="footer-col"><h4>Contact</h4><ul><li><a href="https://wa.me/447818260920" target="_blank">&#128172; 07818 260920</a></li><li><a href="mailto:ben@bencullenathletics.co.uk?subject=Enquiry%20from%20BCA%20Website&body=Hi%20BCA%2C%20I%27d%20like%20to%20find%20out%20more.">ben@bencullenathletics.co.uk</a></li><li><a href="https://instagram.com/bencullenathletics" target="_blank">@bencullenathletics</a></li></ul></div>
   </div>
-  <div class="footer-bottom"><p>&copy; 2026 Ben Cullen Athletics Ltd. Registered in England and Wales, company no. 17567878. ICO registration no. ZC316058. <span id="bcaVer" style="opacity:.55">Site v79 &middot; 24 Dec 2026</span></p><p>SAQ Certified &bull; 30 Years In Sport &bull; Cobham, Surrey</p></div>
+  <div class="footer-bottom"><p>&copy; 2026 Ben Cullen Athletics Ltd. Registered in England and Wales, company no. 17567878. ICO registration no. ZC316058. <span id="bcaVer" style="opacity:.55">Site v81 &middot; 26 Dec 2026</span></p><p>SAQ Certified &bull; 30 Years In Sport &bull; Cobham, Surrey</p></div>
 </footer>
 
 <script>
@@ -5346,6 +5359,7 @@ function openFromHash(){
   if(h==='welcome'){   // bencullenathletics.co.uk/#welcome plays the app's welcome screen (no login needed, for demos)
     var wd=function(){ bcaWelcomeDemo(); }; if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', wd); else wd(); return; }
   if(/^squad([-\/][a-z0-9]{4,12})?$/.test(h)){ var sc=h.slice(6); go('members');
+    try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}   // Phase 81: the link works once; reloads and home-screen icons don't repeat it
     var run=function(){ if(bcaToken()){ if(sc){ bcaQ.code=sc.toUpperCase(); bcaLoadPortal(); } } else bcaJoinOpen(sc); };
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', run); else run(); return; }
   if(h && h!=='home' && document.getElementById('page-'+h)){ go(h); }
@@ -6235,7 +6249,14 @@ function bcaLoadPortal(){
         '<a class="co-btn ghost" href="https://wa.me/447818260920" target="_blank" rel="noopener">Contact the team</a>'+
         '<button class="co-btn ghost" onclick="bcaQ.code=prompt(\'Squad code\')||null; if(bcaQ.code){ bcaQ.code=bcaQ.code.replace(/\\s+/g,\'\').toUpperCase(); bcaLoadPortal(); }">I have a squad code</button></div></div>'; return; }
     if(bcaQ.code && !me.consent){ bcaConsentScreen(me); return; }
-    if(bcaQ.code && me.role!=='athlete'){ bcaChildForm(); return; }   // came in on a squad link: add this child to the squad
+    if(bcaQ.code && me.role!=='athlete'){   // came in on a squad link
+      // Phase 81: a family that already has children is never pushed into "add a child" again (that made duplicate profiles).
+      if(['BOOKBCA'].indexOf(String(bcaQ.code).toUpperCase())>=0){ bcaQ.code=null; }
+      else if(!bcaQ.addOk){ var qc=bcaQ.code; wrap.innerHTML='<div class="my-res"><div class="pl-eyebrow">Squad '+bcaEsc(qc)+'</div><h3>ADD ANOTHER <span>CHILD?</span></h3>'+
+          '<div class="my-res-sub">'+bcaEsc(list.map(function(a){ return a.firstName; }).join(' & '))+' '+(list.length>1?'are':'is')+' already on your account. Only add a profile for a different child.</div>'+
+          '<div class="co-actions"><button class="co-btn" onclick="bcaQ.code=null;bcaLoadPortal()">Go to my account</button><button class="co-btn ghost" onclick="bcaQ.addOk=true;bcaLoadPortal()">Add a different child</button></div></div>'; return; }
+      else { bcaQ.addOk=false; bcaChildForm(); return; }
+    }
     var pick = bcaRead('bcaAthlete');
     if(!list.some(function(a){ return a.athleteId===pick; })) pick = list[0].athleteId;
     bcaLoadAthlete(pick);
@@ -8418,9 +8439,48 @@ function bcaP78(){
   Array.prototype.forEach.call(ov.querySelectorAll(':scope > .co-scans:not(.hq-off)'), function(el){ to(el,w); });
   to(ov.querySelector(':scope > #drCard'), en);
 }
-(function(){ var t=null; new MutationObserver(function(){ if(t) return; t=setTimeout(function(){ t=null; try{ bcaP78(); }catch(e){} },60); }).observe(document.documentElement,{childList:true,subtree:true}); })();
+(function(){ var t=null; new MutationObserver(function(){ if(t) return; t=setTimeout(function(){ t=null; try{ bcaP78(); }catch(e){} try{ bcaP82(); }catch(e){} },60); }).observe(document.documentElement,{childList:true,subtree:true}); })();
+
+/* ---------- Phase 82: hours & packages live on the athlete's own page - see what's left, add a package, adjust ---------- */
+var P82={d:null,t:0,add:false};
+function bcaP82Load(force){ if(!force&&P82.d&&Date.now()-P82.t<30000) return Promise.resolve(P82.d); return bcaApi('/coach/packages').then(function(d){ P82.d=d; P82.t=Date.now(); return d; }); }
+function bcaP82(){
+  var ov=document.querySelector('.hq-form .hq-pane[data-t="overview"]'); if(!ov||!bcaHq||!bcaHq.id) return;
+  var box=document.getElementById('p82'); if(box&&box.getAttribute('data-id')===bcaHq.id&&box.parentNode===ov) return;
+  if(box) box.remove(); box=document.createElement('div'); box.id='p82'; box.className='p82'; box.setAttribute('data-id',bcaHq.id);
+  var nx=ov.querySelector(':scope > .vz-next'); if(nx&&nx.nextSibling) ov.insertBefore(box,nx.nextSibling); else ov.insertBefore(box,ov.firstChild);
+  box.innerHTML='<div class="p82-h"><b>HOURS &amp; PACKAGES</b></div><p class="p82-s">Loading&hellip;</p>';
+  bcaP82Load().then(bcaP82Draw).catch(function(){ box.innerHTML='<div class="p82-h"><b>HOURS &amp; PACKAGES</b></div><p class="p82-s">No connection.</p>'; });
+}
+function bcaP82Draw(){
+  var box=document.getElementById('p82'); if(!box) return; var id=box.getAttribute('data-id');
+  var a=((P82.d||{}).athletes||[]).filter(function(x){ return x.athleteId===id; })[0]||{packs:[]};
+  var live=(a.packs||[]).filter(function(p){ return p.status!=='void'; }), tot=0;
+  live.forEach(function(p){ if(p.status==='paid'||p.status==='claimed') tot+=Number(p.left)||0; });
+  var nm=bcaEsc(a.firstName||'');
+  var svc=function(p){ return p.service==='tennis'?'Tennis':p.service==='athletics'?'Speed & fitness':'Any'; };
+  var h='<div class="p82-h"><b>HOURS &amp; PACKAGES</b><button type="button" class="p82-add" onclick="P82.add=!P82.add;bcaP82Draw()">'+(P82.add?'Close':'+ Add package')+'</button></div>'+
+    '<div class="p82-big"><b>'+(Math.round(tot*100)/100)+'</b><span>hour'+(tot===1?'':'s')+' left'+(a.membership?' &middot; plus '+bcaEsc(a.membership.description):'')+'</span></div>';
+  h+=live.length?live.map(function(p){ var st=p.status==='paid'?'<em class="ok">Paid</em>':p.status==='claimed'?'<em class="warn">Family told us &middot; confirm in Tools</em>':'<em class="warn">Unpaid</em>';
+      return '<div class="p82-p"><div><b>'+bcaEsc(p.bought==='carryover'?'Carried over from last term':p.name)+'</b><small>'+svc(p)+' &middot; '+(Math.round(p.left*100)/100)+' of '+p.sessions+' left &middot; '+st+'</small></div>'+
+        (p.status==='paid'?'<span class="p82-adj"><button type="button" onclick="bcaP82Adj(\''+bcaEsc(p.id)+'\',\'use\')" aria-label="Take one off">&minus;1</button><button type="button" onclick="bcaP82Adj(\''+bcaEsc(p.id)+'\',\'undo\')" aria-label="Give one back">+1</button></span>':'')+'</div>'; }).join('')
+    :'<p class="p82-s">No package yet. Paying per session.</p>';
+  if(P82.add) h+='<div class="p82-f"><div class="p82-c">'+[5,10,20].map(function(n){ return '<button type="button" class="'+((P82.n||5)===n?'on':'')+'" onclick="P82.n='+n+';bcaP82Draw()">'+n+' hours</button>'; }).join('')+'</div>'+
+      '<div class="p82-c">'+[['tennis','Tennis'],['athletics','Speed & fitness']].map(function(o){ return '<button type="button" class="'+((P82.svc||'tennis')===o[0]?'on':'')+'" onclick="P82.svc=\''+o[0]+'\';bcaP82Draw()">'+o[1]+'</button>'; }).join('')+'</div>'+
+      '<input id="p82amt" inputmode="decimal" placeholder="Price paid, e.g. 275" value="'+bcaEsc(P82.amt||'')+'" oninput="P82.amt=this.value">'+
+      '<label class="p82-pd"><input type="checkbox" id="p82paid" '+(P82.paid===false?'':'checked')+' onchange="P82.paid=this.checked"> Already paid</label>'+
+      '<button type="button" class="co-btn" onclick="bcaP82Save(\''+bcaEsc(id)+'\')">Add '+(P82.n||5)+' hours for '+nm+'</button><p id="p82m" class="co-err"></p></div>';
+  box.innerHTML=h;
+}
+function bcaP82Save(id){ var m=document.getElementById('p82m'), n=P82.n||5, amt=(document.getElementById('p82amt')||{}).value||'';
+  if(!/^\d+(\.\d{1,2})?$/.test(amt.replace(/[£,\s]/g,''))){ m.textContent='Enter the price they paid.'; return; } m.textContent='Saving…';
+  bcaApiPost('/coach/athletes/'+encodeURIComponent(id)+'/packs',{name:n+' x 1:1 sessions',sessions:n,amount:amt.replace(/[£,\s]/g,''),paid:P82.paid!==false,service:P82.svc||'tennis'})
+    .then(function(r){ if(r.__status===200){ P82.add=false; P82.amt=''; bcaP82Load(true).then(bcaP82Draw); var mm=document.getElementById('p82'); if(mm) mm.insertAdjacentHTML('afterbegin','<p class="co-ok p82-done">'+bcaEsc(r.message||'Package added.')+'</p>'); } else m.textContent=r.message||'Could not save.'; })
+    .catch(function(){ m.textContent='No connection.'; }); }
+function bcaP82Adj(pid,act){ bcaApiPost('/coach/packs/'+encodeURIComponent(pid),{action:act}).then(function(){ bcaP82Load(true).then(bcaP82Draw); }); }
 function bcaHqShow(t){
   try{ bcaP78(); }catch(e){}
+  try{ bcaP82(); }catch(e){}
   bcaHq.tab=t; var all=bcaHqAll();
   document.querySelectorAll('.hq-pane').forEach(function(p){ p.hidden=!all && p.getAttribute('data-t')!==t; });
   document.querySelectorAll('.hq-tabs button').forEach(function(b){ var on=b.getAttribute('data-t')===t; b.classList.toggle('on',on); b.setAttribute('aria-selected',on); });
