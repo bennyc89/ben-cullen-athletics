@@ -2762,6 +2762,9 @@ em.ok{background:rgba(91,227,138,.15)!important;color:#5be38a!important}em.warn{
 .p82-f input#p82amt{width:100%;box-sizing:border-box;background:#0d0d0c;border:1px solid #3a3a36;border-radius:10px;padding:11px;color:#fff;font-size:15px;margin-bottom:8px}
 .p82-pd{display:block;color:#cfcdc4;font-size:14px;margin:2px 0 10px}.p82-f .co-btn{width:100%}.p82-done{margin:0 0 6px}
 </style>
+<style id="bca-p86-css">.k86-sw{display:flex;gap:8px;margin:4px 0 2px}.k86-sw button{flex:1;min-height:44px;border-radius:12px;border:1.5px solid #3a3a37;background:#1b1b19;color:#ddd;font:800 14px 'DM Sans',sans-serif;cursor:pointer}.k86-sw button.on{background:#FFE000;color:#111;border-color:#FFE000}
+.k86-kids{display:flex;flex-wrap:wrap;gap:6px;max-height:210px;overflow:auto;padding:2px 0}.k86-kids button{min-height:38px;padding:0 12px;border-radius:999px;border:1px solid #3a3a37;background:#1f1f1d;color:#ddd;font:700 13.5px 'DM Sans',sans-serif;cursor:pointer}.k86-kids button.on{background:#FFE000;color:#111;border-color:#FFE000}.k86-kids button.on::before{content:'\2713  '}
+.k86-n{display:block;color:#FFE000;font:700 12.5px 'DM Sans',sans-serif;margin-top:6px}.k86-tag{display:inline-block;margin:0 0 4px;color:#FFE000;font:800 11px 'DM Sans',sans-serif;letter-spacing:.5px;text-transform:uppercase}</style>
 </head>
 <body>
 
@@ -4998,8 +5001,8 @@ em.ok{background:rgba(91,227,138,.15)!important;color:#5be38a!important}em.warn{
     <div class="bca-kicker">New term &middot; Ages 7&ndash;16 &middot; Cobham &amp; Byfleet</div>
     <h1>BCA <span>CLASSES.</span></h1>
     <p class="c83-lead">Small-group speed, strength and athletic training for young athletes, coached by BCA. Built around the sport they play.</p>
-    <div class="c83-facts"><span><b>Sat 9 Jan</b> term starts</span><span><b>10 weeks</b> per term</span><span><b>Small groups</b> limited places</span></div>
-    <button class="btn-y" onclick="bcaC83Jump()">Book a class &#8595;</button>
+    <div class="c83-facts"><span><b>Sat 9 Jan</b> term starts</span><span><b>10 weeks</b> per term</span><span><b>Small groups</b> limited places</span><span><b>&pound;15</b> taster session</span></div>
+    <div class="c83-ctas"><button class="btn-y" onclick="bcaC83Jump()">Book a class &#8595;</button><button class="c83-ghost" onclick="bcaC83Jump(null,'taster')">Try a &pound;15 taster</button></div>
   </div>
 </section>
 
@@ -5007,10 +5010,10 @@ em.ok{background:rgba(91,227,138,.15)!important;color:#5be38a!important}em.warn{
   <div class="bca-kicker">This term&rsquo;s timetable</div>
   <h2 class="c83-h2">PICK YOUR <span>CLASS.</span></h2>
   <div class="c83-list">
-    <div class="c83-card"><div class="c83-when"><b>SAT</b><span>7:30&ndash;8:15am</span></div><div class="c83-what"><h3>BCA Grit: Strength</h3><p>Bootcamp-style strength: sled pushes, carries, kettlebells and coached technique.</p><small>Ages 7&ndash;16 &middot; Cobham Curve &middot; &pound;199 for 10 weeks</small><button onclick="bcaC83Jump('grit-strength')">Book this class &rarr;</button></div></div>
-    <div class="c83-card"><div class="c83-when"><b>SAT</b><span>8:15&ndash;9:00am</span></div><div class="c83-what"><h3>BCA Grit: Speed</h3><p>Sprints, agility and reaction under pressure. High energy, properly coached.</p><small>Ages 7&ndash;16 &middot; Cobham Curve &middot; &pound;199 for 10 weeks</small><button onclick="bcaC83Jump('grit-speed')">Book this class &rarr;</button></div></div>
-    <div class="c83-card"><div class="c83-when"><b>SUN</b><span>2:00&ndash;3:00pm</span></div><div class="c83-what"><h3>Speed Works</h3><p>Acceleration, sprint technique and change of direction for any sport.</p><small>Ages 7&ndash;16 &middot; Cobham Curve &middot; starts Sun 10 Jan</small><button onclick="bcaC83Jump('speed-works')">Book this class &rarr;</button></div></div>
-    <div class="c83-card"><div class="c83-when"><b>TUE</b><span>6:00&ndash;7:00pm</span></div><div class="c83-what"><h3>Strength &amp; Stability</h3><p>Small-group gym session: strength, balance and injury-proofing. Only 4 places.</p><small>Ages 12+ &middot; BCA gym, Byfleet &middot; starts Tue 12 Jan</small><button onclick="bcaC83Jump('strength-stability')">Book this class &rarr;</button></div></div>
+    <div class="c83-card"><div class="c83-when"><b>SAT</b><span>7:30&ndash;8:15am</span></div><div class="c83-what"><h3>BCA Grit: Strength</h3><p>Bootcamp-style strength: sled pushes, carries, kettlebells and coached technique.</p><small>Ages 7&ndash;16 &middot; Cobham Curve &middot; &pound;199 for 10 weeks</small><div class="c83-btns"><button onclick="bcaC83Jump('grit-strength','term')">Book this class &rarr;</button><button class="t" onclick="bcaC83Jump('grit-strength','taster')">Try a taster</button></div></div></div>
+    <div class="c83-card"><div class="c83-when"><b>SAT</b><span>8:15&ndash;9:00am</span></div><div class="c83-what"><h3>BCA Grit: Speed</h3><p>Sprints, agility and reaction under pressure. High energy, properly coached.</p><small>Ages 7&ndash;16 &middot; Cobham Curve &middot; &pound;199 for 10 weeks</small><div class="c83-btns"><button onclick="bcaC83Jump('grit-speed','term')">Book this class &rarr;</button><button class="t" onclick="bcaC83Jump('grit-speed','taster')">Try a taster</button></div></div></div>
+    <div class="c83-card"><div class="c83-when"><b>SUN</b><span>2:00&ndash;3:00pm</span></div><div class="c83-what"><h3>Speed Works</h3><p>Acceleration, sprint technique and change of direction for any sport.</p><small>Ages 7&ndash;16 &middot; Cobham Curve &middot; starts Sun 10 Jan</small><div class="c83-btns"><button onclick="bcaC83Jump('speed-works','term')">Book this class &rarr;</button><button class="t" onclick="bcaC83Jump('speed-works','taster')">Try a taster</button></div></div></div>
+    <div class="c83-card"><div class="c83-when"><b>TUE</b><span>6:00&ndash;7:00pm</span></div><div class="c83-what"><h3>Strength &amp; Stability</h3><p>Small-group gym session: strength, balance and injury-proofing. Only 4 places.</p><small>Ages 12+ &middot; BCA gym, Byfleet &middot; starts Tue 12 Jan</small><div class="c83-btns"><button onclick="bcaC83Jump('strength-stability','term')">Book this class &rarr;</button><button class="t" onclick="bcaC83Jump('strength-stability','taster')">Try a taster</button></div></div></div>
   </div>
   <p class="c83-note">Every session is matched to age and stage: a 7-year-old and a 15-year-old work hard in different ways.</p>
 </section>
@@ -5019,7 +5022,7 @@ em.ok{background:rgba(91,227,138,.15)!important;color:#5be38a!important}em.warn{
   <div class="bca-kicker">How booking works</div>
   <h2 class="c83-h2">BOOKED IN <span>A MINUTE.</span></h2>
   <ol class="c83-steps">
-    <li><b>Pick a class</b><span>Choose the class and add your child&rsquo;s name and age. No account needed.</span></li>
+    <li><b>Pick a class</b><span>Choose the class, then book the full term or a &pound;15 taster session first. No account needed.</span></li>
     <li><b>We confirm</b><span>Your place is held straight away and BCA confirms it with you by email or WhatsApp.</span></li>
     <li><b>Turn up and train</b><span>Bring trainers, water and warm layers. Arrive 5 minutes early.</span></li>
   </ol>
@@ -5028,6 +5031,10 @@ em.ok{background:rgba(91,227,138,.15)!important;color:#5be38a!important}em.warn{
 <section class="c83-sec" id="c83-book">
   <div class="cf51 c83-form" id="c83">
     <div class="cf51-h"><b>BOOK A CLASS</b><span>Your place is held as soon as you send this. One class per form: booking for a brother or sister too? You can add them after.</span></div>
+    <fieldset class="cf51-chips c83-type" id="c83Type"><legend>How would you like to start?</legend>
+      <button type="button" data-v="term" aria-pressed="true">Full term</button>
+      <button type="button" data-v="taster" aria-pressed="false">Taster session &middot; &pound;15</button></fieldset>
+    <p class="c83-tnote" id="c83TNote" hidden>One session to try it out. Stay for the term and the &pound;15 comes off the term price.</p>
     <fieldset class="cf51-chips" id="c83Cls"><legend>Which class?</legend>
       <button type="button" data-v="grit-strength" aria-pressed="false">Sat 7:30 &middot; Grit: Strength</button>
       <button type="button" data-v="grit-speed" aria-pressed="false">Sat 8:15 &middot; Grit: Speed</button>
@@ -5086,6 +5093,11 @@ em.ok{background:rgba(91,227,138,.15)!important;color:#5be38a!important}em.warn{
 .c83-steps b{display:block;color:#fff;font-size:1rem}.c83-steps span{display:block;color:#bbb;font-size:.9rem;line-height:1.5;margin-top:2px}
 .c83-form{margin:0}
 #c83Cls{display:grid;gap:8px}#c83Cls button{text-align:left}
+.c83-ctas{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.c83-ghost{background:rgba(0,0,0,.35);border:1.5px solid #fff;color:#fff;border-radius:6px;padding:14px 18px;font:800 .82rem "DM Sans",sans-serif;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+.c83-btns{display:flex;flex-wrap:wrap;gap:8px}.c83-what .c83-btns button.t{border-color:#555;color:#ddd}
+.c83-type{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.c83-tnote{font-size:.84rem;color:#cfcbb8;background:#1d1a0c;border-left:3px solid var(--yellow);padding:8px 12px;border-radius:8px;margin:-4px 0 12px}
 .c83-small{font-size:.86rem;color:#9a988f;margin:14px 0 0}.c83-small a{color:var(--yellow);cursor:pointer}
 .c83-info{display:grid;gap:12px}
 .c83-info>div{background:#141412;border-left:3px solid var(--yellow);border-radius:12px;padding:14px 16px}
@@ -5108,15 +5120,23 @@ em.ok{background:rgba(91,227,138,.15)!important;color:#5be38a!important}em.warn{
   var post=function(body){ return fetch(api()+'/join/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
       .then(function(r){ return r.json().then(function(j){ return {s:r.status,j:j}; },function(){ return {s:r.status,j:{}}; }); }); };
   document.addEventListener('click',function(e){
+    var tb=e.target.closest && e.target.closest('#c83Type button');
+    if(tb){ setType(tb.getAttribute('data-v')); return; }
     var b=e.target.closest && e.target.closest('#c83Cls button'); if(!b) return;
     var box=document.getElementById('c83Cls'); box.classList.remove('err');
     Array.prototype.forEach.call(box.querySelectorAll('button'),function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); });
     var m=document.getElementById('c83Msg'); if(m){ m.className='cf51-msg'; m.textContent=''; }
   });
-  window.bcaC83Jump=function(v){
+  function setType(t){ var box=document.getElementById('c83Type'); if(!box) return;
+    Array.prototype.forEach.call(box.querySelectorAll('button'),function(x){ x.setAttribute('aria-pressed', x.getAttribute('data-v')===t?'true':'false'); });
+    var n=document.getElementById('c83TNote'); if(n) n.hidden=(t!=='taster');
+    var g=document.getElementById('c83Go'); if(g) g.innerHTML=(t==='taster'?'Book my taster &rarr;':'Book my place &rarr;'); }
+  window.bcaC83SetType=setType;
+  window.bcaC83Jump=function(v,t){
     if(!document.getElementById('page-classes').classList.contains('active') && typeof go==='function') go('classes');
     setTimeout(function(){
       var f=document.getElementById('c83'); if(!f) return;
+      if(t) setType(t);
       if(v){ var b=document.querySelector('#c83Cls button[data-v="'+v+'"]'); if(b) b.click(); }
       var hd=document.querySelector('nav, header'), off=(hd?hd.getBoundingClientRect().height:80)+14;
       window.scrollTo({top:Math.max(0,f.getBoundingClientRect().top+window.pageYOffset-off),behavior:'smooth'});
@@ -5126,12 +5146,13 @@ em.ok{background:rgba(91,227,138,.15)!important;color:#5be38a!important}em.warn{
   var FORM=null;
   window.bcaC83Again=function(){ var f=document.getElementById('c83'); if(!f||!FORM) return; f.classList.remove('done'); f.innerHTML=FORM;
     ['c83Child','c83Age','c83Sport'].forEach(function(id){ var el=document.getElementById(id); if(el) el.value=''; }); bcaC83Jump(); };
-  function request(c, g, msgEl, btn){
+  function request(c, g, msgEl, btn, taster){
     var body={source:'contact', parentName:g('c83Name'), email:g('c83Email'), phone:g('c83Phone'), interest:c.interest||'squad', athleteAge:g('c83Age'),
-      message:'Class booking: '+c.n+' ('+c.t+') for '+g('c83Child')+', age '+g('c83Age')+(g('c83Sport')?', plays '+g('c83Sport'):'')+'.', consent:true, website:g('c83Web')};
+      message:(taster?'TASTER SESSION (£15): ':'Class booking: ')+c.n+' ('+c.t+') for '+g('c83Child')+', age '+g('c83Age')+(g('c83Sport')?', plays '+g('c83Sport'):'')+'.', consent:true, website:g('c83Web')};
     return post(body).then(function(x){
       if(x.s!==200){ btn.disabled=false; msgEl.className='cf51-msg err'; msgEl.textContent=(x.j&&x.j.message)||'That didn’t go through - try again or WhatsApp 07818 260920.'; return; }
-      done('<b>&#10003; Place requested</b><p>Thanks '+esc(g('c83Name'))+'. We&rsquo;re holding a place for '+esc(g('c83Child'))+' in <b>'+esc(c.n)+'</b> ('+esc(c.t)+'). BCA will confirm it and send payment details by email or WhatsApp within 24 hours.</p>');
+      done(taster ? '<b>&#10003; Taster requested</b><p>Thanks '+esc(g('c83Name'))+'. '+esc(g('c83Child'))+'&rsquo;s &pound;15 taster in <b>'+esc(c.n)+'</b> ('+esc(c.t)+') is requested. BCA will confirm the date and send payment details by email or WhatsApp within 24 hours.</p>'
+                  : '<b>&#10003; Place requested</b><p>Thanks '+esc(g('c83Name'))+'. We&rsquo;re holding a place for '+esc(g('c83Child'))+' in <b>'+esc(c.n)+'</b> ('+esc(c.t)+'). BCA will confirm it and send payment details by email or WhatsApp within 24 hours.</p>');
       try{ if(typeof gtag==='function') gtag('event','generate_lead',{method:'classes',slot:body.interest}); }catch(e){}
       try{ if(typeof fbq==='function') fbq('track','Lead',{content_name:c.n}); }catch(e){}
     });
@@ -5151,7 +5172,8 @@ em.ok{background:rgba(91,227,138,.15)!important;color:#5be38a!important}em.warn{
     if(!document.getElementById('c83Ok').checked) return bad('Please tick the box so we can confirm your place.');
     btn.disabled=true; m.className='cf51-msg'; m.textContent='Booking…';
     var fail=function(){ btn.disabled=false; bad('No connection - try again or WhatsApp 07818 260920.'); };
-    if(!c.grit){ request(c,g,m,btn).catch(fail); return; }
+    var tp=document.querySelector('#c83Type button[aria-pressed="true"]'), taster=!!(tp && tp.getAttribute('data-v')==='taster');
+    if(taster || !c.grit){ request(c,g,m,btn,taster).catch(fail); return; }
     var body={source:'grit',slot:c.grit,childName:g('c83Child'),athleteAge:+g('c83Age'),sport:g('c83Sport'),parentName:g('c83Name'),phone:g('c83Phone'),email:g('c83Email'),consent:true,website:g('c83Web')};
     post(body).then(function(x){
       if(x.s!==200){ return request(c,g,m,btn); }   // e.g. an age the Grit list doesn't take yet: send it as a request so no booking is lost
@@ -5391,7 +5413,7 @@ em.ok{background:rgba(91,227,138,.15)!important;color:#5be38a!important}em.warn{
     <div class="footer-col"><h4>BCA</h4><ul><li><a onclick="go('method')">The Method</a></li><li><a onclick="go('about')">Meet the Team</a></li><li><a onclick="go('unlock')">Begin the BCA Pathway</a></li><li><a onclick="go('faq')">FAQ</a></li><li><a onclick="go('contact')">Contact</a></li><li><a onclick="go('members')">Athlete Login</a></li><li><a onclick="go('app')">Get the BCA App</a></li><li><a onclick="go('privacy')">Privacy Policy</a></li><li><a onclick="go('terms')">Booking Terms</a></li></ul></div>
     <div class="footer-col"><h4>Contact</h4><ul><li><a href="https://wa.me/447818260920" target="_blank">&#128172; 07818 260920</a></li><li><a href="mailto:ben@bencullenathletics.co.uk?subject=Enquiry%20from%20BCA%20Website&body=Hi%20BCA%2C%20I%27d%20like%20to%20find%20out%20more.">ben@bencullenathletics.co.uk</a></li><li><a href="https://instagram.com/bencullenathletics" target="_blank">@bencullenathletics</a></li></ul></div>
   </div>
-  <div class="footer-bottom"><p>&copy; 2026 Ben Cullen Athletics Ltd. Registered in England and Wales, company no. 17567878. ICO registration no. ZC316058. <span id="bcaVer" style="opacity:.55">Site v83 &middot; 29 Dec 2026</span></p><p>SAQ Certified &bull; 30 Years In Sport &bull; Cobham, Surrey</p></div>
+  <div class="footer-bottom"><p>&copy; 2026 Ben Cullen Athletics Ltd. Registered in England and Wales, company no. 17567878. ICO registration no. ZC316058. <span id="bcaVer" style="opacity:.55">Site v86 &middot; 31 Dec 2026</span></p><p>SAQ Certified &bull; 30 Years In Sport &bull; Cobham, Surrey</p></div>
 </footer>
 
 <script>
@@ -11107,7 +11129,7 @@ function bcaScreenFirstHtml(a){
     '<h3>IT STARTS WITH THE <span>BCA SCREENING.</span></h3>'+
     '<p class="sf-p">BCA builds '+yours+' programme after seeing '+(teen?'you':'them')+'. At the screening a BCA coach measures where '+you+' '+(teen?'are':'is')+' now, then the BCA team builds the plan from the real results.</p>'+
     '<ol class="sf-steps">'+st.map(function(x,i){ return '<li class="'+(x[0]?'done':i===next?'next':'')+'"><i>'+(x[0]?'&#10003;':(i+1))+'</i><span><b>'+x[1]+(i===next?' <em>Next</em>':'')+'</b><small>'+x[2]+'</small></span></li>'; }).join('')+'</ol>'+
-    (prof?'<a class="scan-go sf-book" href="'+wa+'" target="_blank" rel="noopener">Book the BCA Screening &rarr;</a>':'<button class="scan-go sf-book" onclick="bcaChildForm(\''+bcaEsc(a.athleteId)+'\')">Complete the athlete profile &rarr;</button>')+
+    (prof?'<button type="button" class="scan-go sf-book" onclick="bcaScrBook(\''+bcaEsc((a&&a.athleteId)||'')+'\',this)" data-wa="'+bcaEsc(wa)+'">Book the BCA Screening &rarr;</button><p class="sf-alt" id="sfAlt" hidden></p>':'<button class="scan-go sf-book" onclick="bcaChildForm(\''+bcaEsc(a.athleteId)+'\')">Complete the athlete profile &rarr;</button>')+
     '<p class="sf-note">Bring trainers, sports kit and a water bottle. Until then, '+(teen?'you can do':nm+' can do')+' the BCA warm-up: the movement basics every BCA athlete learns.</p></div>';
 }
 function bcaPendingHtml(a){
@@ -14832,10 +14854,12 @@ nav.bt-bar .bt-book .bt-bk-ic{width:42px;height:42px;border-radius:50%;backgroun
   window.bcaB64Mode=function(m){ S.mode=m; S.cls={}; S.cu=null; draw(); var s=document.getElementById('b57s'); if(s) s.scrollTo(0,0); };
   function table(d){ var t={}; Object.keys(d.classPrices||{}).forEach(function(k){ t[+k]=pence(d.classPrices[k]); }); return t; }
   function termPrice(n,t){ if(n<=0) return 0; var best=[0]; for(var i=1;i<=n;i++){ best[i]=null; Object.keys(t).forEach(function(k){ var prev=best[Math.max(0,i-(+k))]; if(prev!=null&&(best[i]==null||prev+t[k]<best[i])) best[i]=prev+t[k]; }); } return best[n]; }
-  function quote(d,picked,already){ var k=picked.length; if(!k) return 0; var t=table(d), extra=termPrice(already+k,t)-termPrice(already,t), each=extra/k, tot=0;
-    picked.forEach(function(c){ tot+=each*c.weeksLeft/c.weeks; }); return Math.round(tot/100)*100; }
+  function quote(d,picked,already){ if(!picked.length) return 0; var tot=0, rest=picked.filter(function(c){ return !c.pricePence; }), k=rest.length;
+    picked.forEach(function(c){ if(c.pricePence) tot+=c.pricePence*c.weeksLeft/c.weeks; });
+    if(k){ var t=table(d), extra=termPrice(already+k,t)-termPrice(already,t), each=extra/k; rest.forEach(function(c){ tot+=each*c.weeksLeft/c.weeks; }); }
+    return Math.round(tot/100)*100; }
   function ageOf(k){ if(!k) return null; if(k.age!=null) return k.age; var m=/^U(\d+)/.exec(k.ageGroup||''); return m?(+m[1])-1:null; }
-  function fits(c,age){ return age==null||(age>=(c.minAge||0)&&age<=(c.maxAge==null?99:c.maxAge)); }
+  function fits(c,age){ return !!c.private||age==null||(age>=(c.minAge||0)&&age<=(c.maxAge==null?99:c.maxAge)); }
   function assessHtml(me){
     if(!me||!me.isNew||(me.tennisHours||me.athleticsHours||me.membership)) return '';
     var has=(S.data.slots||[]).some(function(x){ return x.service==='assessment'; });
@@ -14846,10 +14870,10 @@ nav.bt-bar .bt-book .bt-bk-ic{width:42px;height:42px;border-radius:50%;backgroun
   window.bcaB65Wait=function(coach,id,leave,btn){ if(btn) btn.disabled=true;
     bcaApiPost('/me/classes/wait',{athleteId:S.kid,coachSub:coach,classId:id,leave:!!leave}).then(function(r){ load(true).then(function(){ drawClasses(); var m=document.getElementById('b64m'); if(m){ m.className='b64-m'+(r.__status===200?'':' err'); m.textContent=r.message||''; } }); }); };
   function clsCard(c,me,cr){
-    var inn=(c.joined||[]).indexOf(S.kid)>=0, full=c.placesLeft<=0, on=!!S.cls[c.classId], age=ageOf(me), ok=fits(c,age), wt=(c.myWait||[]).indexOf(S.kid)>=0, pr=((S.data.classPrices||{})['1']||'');
+    var inn=(c.joined||[]).indexOf(S.kid)>=0, full=c.placesLeft<=0, on=!!S.cls[c.classId], age=ageOf(me), ok=fits(c,age), wt=(c.myWait||[]).indexOf(S.kid)>=0, pr=c.price||((S.data.classPrices||{})['1']||'');
     var can=!inn&&!full&&ok;
     var h='<div class="b64-c'+(on?' on':'')+(inn?' joined':'')+((full&&!inn)||!ok?' full':'')+'"'+(can?' role="button" tabindex="0" onclick="bcaB64Pick(\''+esc(c.classId)+'\')"':'')+'>'+
-      '<div class="d"><b>'+DAYS[c.day]+'</b><span>'+esc(c.start)+'&ndash;'+esc(c.end)+'</span></div><div class="t"><b>'+esc(c.name)+'</b>'+(c.about?'<p>'+esc(c.about)+'</p>':'')+
+      '<div class="d"><b>'+DAYS[c.day]+'</b><span>'+esc(c.start)+'&ndash;'+esc(c.end)+'</span></div><div class="t">'+(c.private?'<span class="k86-tag">&#128274; Private group &middot; invite only</span>':'')+'<b>'+esc(c.name)+'</b>'+(c.about?'<p>'+esc(c.about)+'</p>':'')+
       '<div class="b65-f"><span>&#128197; Weekly</span><span>&#9201; '+(c.minutes||'')+' min</span><span>&#127991; '+esc(pr)+' a term</span></div>'+
       '<small>'+(c.ages?'Ages '+esc(c.ages)+' &middot; ':'')+esc(c.venue)+' &middot; '+(full?'<em>Full</em>':c.placesLeft+' place'+(c.placesLeft===1?'':'s')+' left')+(c.weeksLeft<c.weeks?' &middot; '+c.weeksLeft+' weeks left':'')+'</small>'+
       (inn?'<span class="ok">&#10003; '+esc(me?me.firstName:'')+'&rsquo;s in</span>':'')+
@@ -14868,9 +14892,10 @@ nav.bt-bar .bt-book .bt-bk-ic{width:42px;height:42px;border-radius:50%;backgroun
     if(kids.length>1) h+='<div class="b57-ch">'+kids.map(function(k){ return '<button class="'+(k.athleteId===S.kid?'on':'')+'" onclick="bcaB64Kid(\''+esc(k.athleteId)+'\')">'+esc(k.firstName)+'</button>'; }).join('')+'</div>';
     var cp=d.classPrices||{};
     var t1=pence(cp['1']), wk=Math.max.apply(null,C.map(function(c){ return c.weeks; }).concat([10]));
-    h+='<div class="b64-pr">'+[['1','One class'],['2','Any 2'],['4','All 4']].filter(function(x){ return cp[x[0]]; }).map(function(x){ return '<div'+(x[0]==='4'?' class="best"':'')+'><small>'+x[1]+'</small><b>'+esc(cp[x[0]])+'</b></div>'; }).join('')+'</div>'+(t1?'<p class="b65-wk">That&rsquo;s under '+gbp(Math.ceil(t1/wk/100)*100)+' a week for one class, and less when you pick 2 or all 4.</p>':'');
+    var bund=C.some(function(c){ return !c.pricePence; });
+    if(bund) h+='<div class="b64-pr">'+[['1','One class'],['2','Any 2'],['4','All 4']].filter(function(x){ return cp[x[0]]; }).map(function(x){ return '<div'+(x[0]==='4'?' class="best"':'')+'><small>'+x[1]+'</small><b>'+esc(cp[x[0]])+'</b></div>'; }).join('')+'</div>'+(t1?'<p class="b65-wk">That&rsquo;s under '+gbp(Math.ceil(t1/wk/100)*100)+' a week for one class, and less when you pick 2 or all 4.</p>':'');
     if(cr&&me) h+='<div class="b64-cr">&#127915; '+esc(me.firstName)+' has <b>'+cr+' catch-up credit'+(cr>1?'s':'')+'</b>. Tap <b>Use a credit</b> on any class with space.</div>';
-    var already=C.filter(function(c){ return (c.joined||[]).indexOf(S.kid)>=0; }).length;
+    var already=C.filter(function(c){ return !c.pricePence&&(c.joined||[]).indexOf(S.kid)>=0; }).length;
     var age=ageOf(me), rec=C.filter(function(c){ return fits(c,age); }), oth=C.filter(function(c){ return !fits(c,age); });
     h+=assessHtml(me);
     if(age!=null&&me) h+='<div class="b65-h">&#11088; Recommended for '+esc(me.firstName)+' <span>age '+age+'</span></div>';
@@ -14878,7 +14903,7 @@ nav.bt-bar .bt-book .bt-bk-ic{width:42px;height:42px;border-radius:50%;backgroun
     if(oth.length){ h+='<div class="b65-h o">Other classes</div>'; oth.forEach(function(c){ h+=clsCard(c,me,cr); }); }
     var pk=C.filter(function(c){ return S.cls[c.classId]; }), amt=quote(d,pk,already);
     h+='<div class="b57-cf b64-foot">'+(pk.length?'<div class="b64-sum"><b>'+pk.length+' class'+(pk.length>1?'es':'')+' &middot; '+gbp(amt)+'</b><span>'+(already?'Includes '+esc(me.firstName)+'&rsquo;s other classes. ':'')+'Pay by bank transfer before the first class.</span></div>'+
-      '<button type="button" class="b57-go" id="b64go" onclick="bcaB64Join()">Sign up &middot; '+gbp(amt)+'</button>':'<p class="sub" style="margin:0">Tap the classes you want. Pick 2 or all 4 to save.</p>')+'<div class="b64-m" id="b64m" role="status"></div></div></div>';
+      '<button type="button" class="b57-go" id="b64go" onclick="bcaB64Join()">Sign up &middot; '+gbp(amt)+'</button>':'<p class="sub" style="margin:0">Tap the classes you want.'+(bund&&C.length>1?' Pick 2 or all 4 to save.':'')+'</p>')+'<div class="b64-m" id="b64m" role="status"></div></div></div>';
     s.innerHTML=h;
   }
   window.bcaB64Kid=function(k){ S.kid=k; S.cls={}; S.cu=null; drawClasses(); };
@@ -15688,13 +15713,30 @@ nav.bt-bar .bt-book .bt-bk-ic{width:42px;height:42px;border-radius:50%;backgroun
       '<div class="g2"><div><label for="k64ag">Ages</label><input id="k64ag" value="'+esc(c.ages||'')+'" placeholder="7-16"></div><div><label for="k64cp">Places</label><input id="k64cp" inputmode="numeric" value="'+esc(c.capacity||10)+'"></div></div>'+
       '<div class="g2"><div><label for="k64fr">First class</label><input id="k64fr" type="date" value="'+esc(c.from)+'"></div><div><label for="k64wk">Weeks</label><input id="k64wk" inputmode="numeric" value="'+esc(c.weeks||10)+'"></div></div>'+
       '<label for="k64v">Where</label><select id="k64v">'+ven.filter(function(v){ return v!=='Online'; }).map(function(v){ return '<option'+(v===c.venue?' selected':'')+'>'+esc(v)+'</option>'; }).join('')+'</select>'+
-      '<p class="hint">Families sign up for the whole block. Term prices (1 class, any 2, all 4) are under Weekly hours &rarr; Classes.</p>';
+      '<label for="k86pr">Term price for this class <small style="text-transform:none;letter-spacing:0;font-weight:500">(optional, e.g. 150)</small></label><input id="k86pr" inputmode="decimal" value="'+esc(c.pricePence?String(c.pricePence/100):'')+'" placeholder="Leave blank to use your 1 / 2 / 4 class prices">'+
+      k86Who(c)+
+      '<p class="hint">Families sign up for the whole block. With no price here, the term prices (1 class, any 2, all 4) under Weekly hours &rarr; Classes are used.</p>';
   }
+  function k86Kids(){ return ((window.bcaCoach&&bcaCoach.athletes)||[]).filter(function(a){ return a&&a.athleteId&&!a.archived; }).sort(function(x,y){ return String(x.firstName||'').localeCompare(String(y.firstName||'')); }); }
+  function k86Who(c){ var inv=c.invite||[], pv=inv.length>0, L=k86Kids();
+    return '<label>Who can see it</label><div class="k86-sw"><button type="button" class="'+(pv?'':'on')+'" onclick="bcaK86Mode(0,this)">Everyone</button><button type="button" class="'+(pv?'on':'')+'" onclick="bcaK86Mode(1,this)">&#128274; Invite only</button></div>'+
+      '<div id="k86box" style="'+(pv?'':'display:none')+'"><p class="hint" style="margin:6px 0">Only the athletes you tick see this class and can sign up and pay. Everyone else never sees it.</p>'+
+      (L.length?'<div class="k86-kids" id="k86kids">'+L.map(function(a){ var on=inv.indexOf(a.athleteId)>=0;
+        return '<button type="button" data-id="'+esc(a.athleteId)+'" class="'+(on?'on':'')+'" onclick="this.classList.toggle(\'on\');bcaK86Count()">'+esc(a.firstName||'')+' '+esc((a.lastName||'').slice(0,1))+'</button>'; }).join('')+'</div><small id="k86n" class="k86-n"></small>'
+        :'<p class="hint">Open Athletes first so the list can load, then come back to this class.</p>'+inv.map(function(x){ return '<span class="k86-keep" data-id="'+esc(x)+'"></span>'; }).join(''))+'</div>'; }
+  window.bcaK86Mode=function(v,btn){ var b=btn.parentNode.children; b[0].classList.toggle('on',!v); b[1].classList.toggle('on',!!v); document.getElementById('k86box').style.display=v?'':'none'; bcaK86Count(); };
+  window.bcaK86Count=function(){ var n=document.querySelectorAll('#k86kids button.on').length, e=document.getElementById('k86n'); if(e) e.textContent=n?n+' invited':'Tick at least one athlete'; };
+  function k86Read(){ var pv=document.querySelector('.k86-sw button.on')===document.querySelectorAll('.k86-sw button')[1];
+    var ids=[].slice.call(document.querySelectorAll('#k86kids button.on, #k86box .k86-keep')).map(function(b){ return b.getAttribute('data-id'); });
+    return {private:pv, invite:pv?ids:[], price:(document.getElementById('k86pr').value||'').replace(/[£\s]/g,'')}; }
   function clsRead(c){
     var o={id:c.id, name:document.getElementById('k64n').value.trim(), about:document.getElementById('k64ab').value.trim(), start:document.getElementById('c59a').value, end:document.getElementById('c59b').value,
       ages:document.getElementById('k64ag').value.trim(), capacity:parseInt(document.getElementById('k64cp').value,10)||0, from:document.getElementById('k64fr').value, weeks:parseInt(document.getElementById('k64wk').value,10)||0,
       venue:document.getElementById('k64v').value, service:c.service||(/gym/i.test(document.getElementById('k64v').value)?'fitness':'speed'), on:true};
-    if(!o.name){ msg('Give the class a name.',1); return null; } if(mins(o.end)<=mins(o.start)){ msg('The end time must be after the start.',1); return null; }
+    var w86=k86Read(); o.invite=w86.invite; o.price=w86.price; if(w86.private) o.private=true;
+    if(!o.name){ msg('Give the class a name.',1); return null; }
+    if(w86.private&&!w86.invite.length){ msg('Tick who is invited, or set it to Everyone.',1); return null; }
+    if(w86.price&&!(parseFloat(w86.price)>0)){ msg('Check the term price (e.g. 150).',1); return null; } if(mins(o.end)<=mins(o.start)){ msg('The end time must be after the start.',1); return null; }
     if(!o.from){ msg('Pick the date of the first class.',1); return null; } return o; }
   window.bcaK64New=function(day,st){ var c={from:day,start:st||'09:00',end:addMin(st||'09:00',60),capacity:10,weeks:10,venue:''};
     sheet('<h4>&#128101; New class</h4>'+clsForm(c)+'<div class="bt"><button class="ok" onclick="bcaK64Save(\'\')">Save class</button><button onclick="bcaK59Close()">Cancel</button></div>'); };
@@ -15983,5 +16025,20 @@ body.kb-open .bt-bar{visibility:hidden !important}
 })();
 </script>
 <!-- /p68 -->
+<script id="bca-p85-js">
+/* Phase 85: "Book the BCA Screening" opens in-app booking when the coach has open times; otherwise it says so and offers WhatsApp. */
+window.bcaScrBook=function(id,btn){
+  var wa=btn&&btn.getAttribute('data-wa'), alt=document.getElementById('sfAlt');
+  var fallback=function(msg){ if(alt){ alt.hidden=false; alt.innerHTML=msg+' <a href="'+wa+'" target="_blank" rel="noopener">Message Ben on WhatsApp &rarr;</a>'; } if(btn){ btn.disabled=false; btn.innerHTML='Book the BCA Screening &rarr;'; } };
+  if(typeof bcaApi!=='function'||typeof window.bcaB57Open!=='function'){ if(wa) window.open(wa,'_blank'); return; }
+  if(btn){ btn.disabled=true; btn.textContent='Finding times…'; }
+  bcaApi('/me/slots').then(function(r){
+    var open=r&&r.__status===200&&((r.slots||[]).length>0);
+    if(open){ if(btn){ btn.disabled=false; btn.innerHTML='Book the BCA Screening &rarr;'; } window.bcaB57Open(id); }
+    else fallback('There are no open times in the app right now.');
+  }).catch(function(){ fallback('No connection right now.'); });
+};
+</script>
+<style id="bca-p85-css">.sf-alt{font-size:.9rem;color:#cfcbb8;margin:10px 0 0;line-height:1.5}.sf-alt a{color:var(--yellow);font-weight:700}</style>
 </body>
 </html>
