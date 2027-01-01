@@ -2765,6 +2765,11 @@ em.ok{background:rgba(91,227,138,.15)!important;color:#5be38a!important}em.warn{
 <style id="bca-p86-css">.k86-sw{display:flex;gap:8px;margin:4px 0 2px}.k86-sw button{flex:1;min-height:44px;border-radius:12px;border:1.5px solid #3a3a37;background:#1b1b19;color:#ddd;font:800 14px 'DM Sans',sans-serif;cursor:pointer}.k86-sw button.on{background:#FFE000;color:#111;border-color:#FFE000}
 .k86-kids{display:flex;flex-wrap:wrap;gap:6px;max-height:210px;overflow:auto;padding:2px 0}.k86-kids button{min-height:38px;padding:0 12px;border-radius:999px;border:1px solid #3a3a37;background:#1f1f1d;color:#ddd;font:700 13.5px 'DM Sans',sans-serif;cursor:pointer}.k86-kids button.on{background:#FFE000;color:#111;border-color:#FFE000}.k86-kids button.on::before{content:'\2713  '}
 .k86-n{display:block;color:#FFE000;font:700 12.5px 'DM Sans',sans-serif;margin-top:6px}.k86-tag{display:inline-block;margin:0 0 4px;color:#FFE000;font:800 11px 'DM Sans',sans-serif;letter-spacing:.5px;text-transform:uppercase}</style>
+<style id="bca-p87-css">.k87-book{display:block;width:100%;margin:10px 0 6px;min-height:58px;border-radius:14px;border:0;background:#FFE000;color:#111;font:900 16px "DM Sans",sans-serif;cursor:pointer;text-align:left;padding:10px 16px}.k87-book small{display:block;font:600 12px "DM Sans",sans-serif;color:#333;margin-top:2px}
+.k87-q{width:100%;box-sizing:border-box;min-height:44px;border-radius:12px;border:1px solid #3a3a37;background:#1b1b19;color:#fff;font:600 15px "DM Sans",sans-serif;padding:0 12px;margin:6px 0}
+.k87-l{display:flex;flex-wrap:wrap;gap:6px;max-height:190px;overflow:auto;margin:4px 0 8px}.k87-l button{min-height:40px;padding:0 13px;border-radius:999px;border:1px solid #3a3a37;background:#1f1f1d;color:#ddd;font:700 14px "DM Sans",sans-serif;cursor:pointer}.k87-l button.on{background:#FFE000;color:#111;border-color:#FFE000}.k87-l button.on::before{content:'\2713  '}
+#c59s label.k87-tell{display:flex;gap:10px;align-items:center;margin:14px 0 4px;color:#ddd;font:700 14px "DM Sans",sans-serif;text-transform:none;letter-spacing:0;cursor:pointer}#c59s .k87-tell input{width:22px;height:22px;min-height:0;margin:0;padding:0;flex:0 0 22px;accent-color:#FFE000}
+.k87-anyway{margin-left:6px;background:#FFE000;color:#111;border:0;border-radius:999px;padding:6px 12px;font:800 12px "DM Sans",sans-serif}</style>
 </head>
 <body>
 
@@ -5413,7 +5418,7 @@ em.ok{background:rgba(91,227,138,.15)!important;color:#5be38a!important}em.warn{
     <div class="footer-col"><h4>BCA</h4><ul><li><a onclick="go('method')">The Method</a></li><li><a onclick="go('about')">Meet the Team</a></li><li><a onclick="go('unlock')">Begin the BCA Pathway</a></li><li><a onclick="go('faq')">FAQ</a></li><li><a onclick="go('contact')">Contact</a></li><li><a onclick="go('members')">Athlete Login</a></li><li><a onclick="go('app')">Get the BCA App</a></li><li><a onclick="go('privacy')">Privacy Policy</a></li><li><a onclick="go('terms')">Booking Terms</a></li></ul></div>
     <div class="footer-col"><h4>Contact</h4><ul><li><a href="https://wa.me/447818260920" target="_blank">&#128172; 07818 260920</a></li><li><a href="mailto:ben@bencullenathletics.co.uk?subject=Enquiry%20from%20BCA%20Website&body=Hi%20BCA%2C%20I%27d%20like%20to%20find%20out%20more.">ben@bencullenathletics.co.uk</a></li><li><a href="https://instagram.com/bencullenathletics" target="_blank">@bencullenathletics</a></li></ul></div>
   </div>
-  <div class="footer-bottom"><p>&copy; 2026 Ben Cullen Athletics Ltd. Registered in England and Wales, company no. 17567878. ICO registration no. ZC316058. <span id="bcaVer" style="opacity:.55">Site v86 &middot; 31 Dec 2026</span></p><p>SAQ Certified &bull; 30 Years In Sport &bull; Cobham, Surrey</p></div>
+  <div class="footer-bottom"><p>&copy; 2026 Ben Cullen Athletics Ltd. Registered in England and Wales, company no. 17567878. ICO registration no. ZC316058. <span id="bcaVer" style="opacity:.55">Site v88 &middot; 1 Jan 2027</span></p><p>SAQ Certified &bull; 30 Years In Sport &bull; Cobham, Surrey</p></div>
 </footer>
 
 <script>
@@ -8568,7 +8573,7 @@ function bcaHqAthlete(){
   var age=(typeof bcaAgeOf==='function'?bcaAgeOf(a):null), main=bcaHqMain(a), col=BCA_HQ_ST[main][0];
   var res=bcaHqRes(), list=res.results, lastD=list.length?list[list.length-1].date:null;
   var seen=bcaHqDays(a.lastSeen), wk=bcaCoach.week, ck=wk&&wk.checkin;
-  var chips=[a.ageGroup, age!=null?'Age '+age:'', sp?spIc+' '+bcaSportLabel(sp):'', BCA_PKG[a.package]||'', a.squad?'Squad '+a.squad:''].filter(Boolean);
+  var chips=[a.ageGroup, age!=null?'Age '+age:'', a.sex==='M'?(age!=null&&age>=18?'Male':'Boy'):a.sex==='F'?(age!=null&&age>=18?'Female':'Girl'):'', sp?spIc+' '+bcaSportLabel(sp):'', BCA_PKG[a.package]||'', a.squad?'Squad '+a.squad:''].filter(Boolean);
   var alerts=[];
   (d.alerts||a.alerts||[]).filter(function(x){ return /^(Allergies|Medical|Medication)/.test(x); }).forEach(function(x){ alerts.push(['red','&#9888;&#65039; '+bcaEsc(x.split(':')[0]),'family']); });
   (a.flags||[]).forEach(function(x){ alerts.push(['amber','&#129657; '+bcaEsc(String(x).length>48?String(x).slice(0,46)+'…':x),'overview']); });
@@ -15541,6 +15546,15 @@ nav.bt-bar .bt-book .bt-bk-ic{width:42px;height:42px;border-radius:50%;backgroun
   function shown(e){ return !K.hide[e.coachSub]; }
   function evs(day){ return (K.data.events||[]).filter(function(e){ return e.date===day&&shown(e); }); }
   /* lay out overlapping bookings side by side (open times and blocks sit behind) */
+  function bgLanes(list){   /* v87: open + blocked times - one column per coach where coaches overlap; a coach's own blocks sit over their open time */
+    var bg=list.filter(function(e){ return e.kind==='open'||e.kind==='block'; }).sort(function(a,b){ return mins(a.start)-mins(b.start)||(a.kind==='open'?-1:1); });
+    var cl=[], cur=null;
+    bg.forEach(function(e){ if(!cur||mins(e.start)>=cur.end){ cur={end:mins(e.end),items:[]}; cl.push(cur); } cur.items.push(e); cur.end=Math.max(cur.end,mins(e.end)); });
+    cl.forEach(function(c){ var subs=[]; c.items.forEach(function(e){ if(subs.indexOf(e.coachSub)<0) subs.push(e.coachSub); });
+      var me=K.data.me; if(me&&subs.indexOf(me)>0){ subs.splice(subs.indexOf(me),1); subs.unshift(me); }
+      c.items.forEach(function(e){ e._l=subs.indexOf(e.coachSub); e._n=subs.length; }); });
+    return bg.filter(function(e){ return e.kind==='open'; }).concat(bg.filter(function(e){ return e.kind==='block'; }));
+  }
   function lanes(list){
     var fg=list.filter(function(e){ return e.kind==='booking'||e.kind==='request'||e.kind==='class'; }).sort(function(a,b){ return mins(a.start)-mins(b.start); });
     var ends=[]; fg.forEach(function(e){ var s=mins(e.start), i=0; while(i<ends.length&&ends[i]>s) i++; e._l=i; ends[i]=mins(e.end); });
@@ -15549,10 +15563,11 @@ nav.bt-bar .bt-book .bt-bk-ic{width:42px;height:42px;border-radius:50%;backgroun
   }
   function evHtml(e,i,wk){
     var top=(Math.max(mins(e.start),H0*60)-H0*60)/60*PX, h=Math.max(18,(Math.min(mins(e.end),H1*60)-Math.max(mins(e.start),H0*60))/60*PX-2), c=col(e.coachSub), st='';
-    if(e.kind==='open') st='left:2px;right:2px;border-color:'+c+';color:'+c+';background:'+c+'14';
-    else if(e.kind==='block') st='left:2px;right:2px';
+    var lw=e._n>1?100/e._n:100, pos=e._n>1?'left:calc('+(e._l*lw)+'% + 2px);width:calc('+lw+'% - 4px);':'left:2px;right:2px;';
+    if(e.kind==='open') st=pos+'border-color:'+c+';color:'+c+';background:'+c+'14';
+    else if(e.kind==='block') st=pos;
     else { var w=100/e._n; st='left:calc('+(e._l*w)+'% + 2px);width:calc('+w+'% - 4px);background-color:'+c+';color:'+txtOn(c); }
-    var t=e.kind==='open'?'Available · '+e.title:(e.kind==='block'?(e.allDay?'Blocked: ':'')+e.title:e.title);
+    var t=e.kind==='open'?(e._n>1?'':'Available · ')+e.title:(e.kind==='block'?(e.allDay?'Blocked: ':'')+e.title:e.title);
     return '<div class="k59-e '+(e.kind==='open'?'open':e.kind==='block'?'blk':e.kind==='request'?'req':e.kind==='class'?'cls':'')+(wk?' wk':'')+'" style="top:'+top+'px;height:'+h+'px;'+st+'" onclick="event.stopPropagation();bcaK59Ev('+i+')">'+
       '<b>'+esc(e.start)+' '+(e.kind==='class'?'&#128101; ':'')+esc(t)+'</b><small>'+esc(e.kind==='request'?'To pay · ':'')+esc(e.sub||'')+(e.kind==='open'&&e.price?' · '+esc(e.price):'')+' · '+esc(cname(e.coachSub))+'</small></div>';
   }
@@ -15561,8 +15576,8 @@ nav.bt-bar .bt-book .bt-bk-ic{width:42px;height:42px;border-radius:50%;backgroun
     for(var h=H0;h<=H1;h++) hrs+='<div class="k59-hr" style="top:'+((h-H0)*PX)+'px"><span>'+('0'+h).slice(-2)+':00</span></div>';
     var cols='', heads='', wk=days.length>1, all=K.data.events||[];
     days.forEach(function(d){
-      var list=evs(d), fg=lanes(list), inner='';
-      list.forEach(function(e){ if(e.kind==='open'||e.kind==='block') inner+=evHtml(e,all.indexOf(e),wk); });
+      var list=evs(d), bgl=bgLanes(list), fg=lanes(list), inner='';
+      bgl.forEach(function(e){ inner+=evHtml(e,all.indexOf(e),wk); });
       fg.forEach(function(e){ inner+=evHtml(e,all.indexOf(e),wk); });
       if(d===tdy&&nowM>=H0*60&&nowM<=H1*60) inner+='<div class="k59-now" style="top:'+((nowM-H0*60)/60*PX)+'px"></div>';
       cols+='<div class="k59-col" style="height:'+hgt+'px" onclick="bcaK59Tap(event,\''+d+'\')">'+inner+'</div>';
@@ -15643,15 +15658,52 @@ nav.bt-bar .bt-book .bt-bk-ic{width:42px;height:42px;border-radius:50%;backgroun
   window.bcaK59Close=function(){ var s=document.getElementById('c59s'); if(s) s.remove(); };
   function msg(t,err){ var m=document.getElementById('c59m'); if(m){ m.className='m'+(err?' err':''); m.textContent=t; } }
   /* Phase 80: the coach changes any booking - length or time - and the family is told; package hours follow */
+  /* v87: book a client straight from the diary, and choose whether the family is told */
+  var K87=window.K87||(window.K87={tell:true,who:null,q:''});
+  function k87Tell(what){ return '<label class="k87-tell"><input type="checkbox" '+(K87.tell?'checked':'')+' onchange="K87.tell=this.checked"> Message the family about this '+what+'</label>'; }
+  function k87Kids(){ return ((window.bcaCoach&&bcaCoach.athletes)||[]).filter(function(a){ return a&&a.athleteId&&!a.archived; }).sort(function(x,y){ return String(x.firstName||'').localeCompare(String(y.firstName||'')); }); }
+  function k87List(){ var q=K87.q.toLowerCase(), L=k87Kids().filter(function(a){ return !q||((a.firstName||'')+' '+(a.lastName||'')).toLowerCase().indexOf(q)>=0; });
+    if(!k87Kids().length) return '<p class="hint">Open Athletes once so your client list loads, then come back.</p>';
+    return L.slice(0,40).map(function(a){ return '<button type="button" class="'+(K87.who===a.athleteId?'on':'')+'" onclick="bcaK87Who(\''+esc(a.athleteId)+'\')">'+esc(a.firstName||'')+' '+esc(a.lastName||'')+'</button>'; }).join('')||'<p class="hint">Nobody matches.</p>'; }
+  window.bcaK87New=function(day,st,o){ o=o||{}; var d=K.mine||{}, ven=d.venues||[], en=o.end||hm(mins(st)+60); K87.who=null; K87.q=o.q||''; K87.day=day; if(o.tell!=null) K87.tell=o.tell;
+    if(K87.q){ var mt=k87Kids().filter(function(a){ return ((a.firstName||'')+' '+(a.lastName||'')).toLowerCase().indexOf(K87.q.toLowerCase())>=0; }); if(mt.length===1) K87.who=mt[0].athleteId; }
+    var wk=[2,4,6,8,10,12,16]; if(o.weeks>1){ var sn=wk.filter(function(n){ return n<=o.weeks; }); o.weeks=sn.length?sn[sn.length-1]:1; }
+    sheet('<h4>&#128197; Book a client &middot; '+esc(nice(day))+'</h4>'+
+      '<input id="k87q" class="k87-q" placeholder="Search your clients" autocomplete="off" value="'+esc(K87.q)+'" oninput="K87.q=this.value;document.getElementById(\'k87l\').innerHTML=k87ListHtml()">'+
+      '<div class="k87-l" id="k87l">'+k87List()+'</div>'+
+      '<div class="g2"><div><label for="k87a">From</label><select id="k87a" onchange="bcaK87From()">'+opts(times(),st)+'</select></div><div><label for="k87b">To</label><select id="k87b">'+opts(times(),en)+'</select></div></div>'+
+      '<div class="g2"><div><label for="k87v">Where</label><select id="k87v">'+ven.filter(function(v){ return v!=='Online'; }).concat(['Online']).map(function(v){ return '<option>'+esc(v)+'</option>'; }).join('')+'</select></div>'+
+      '<div><label for="k87w">Repeat</label><select id="k87w"><option value="1">Just this day</option>'+wk.map(function(n){ return '<option value="'+n+'"'+(n===o.weeks?' selected':'')+'>Every '+esc(wday(day))+' &times; '+n+'</option>'; }).join('')+'</select></div></div>'+
+      '<input id="k87n" maxlength="200" placeholder="Note (optional), e.g. Tennis 1:1" class="k87-q" style="margin-top:8px">'+
+      k87Tell('booking')+
+      '<div class="bt"><button class="ok" id="k87go" onclick="bcaK87Go()">Book it</button></div>');
+    var v=document.getElementById('k87v'); try{ var last=localStorage.getItem('bcaBkPlace'); if(last) v.value=last; }catch(e){}
+  };
+  window.k87ListHtml=k87List;
+  window.bcaK87Who=function(id){ K87.who=id; document.getElementById('k87l').innerHTML=k87List(); };
+  window.bcaK87From=function(){ var a=document.getElementById('k87a').value, b=document.getElementById('k87b'); if(mins(b.value)<=mins(a)) b.value=hm(mins(a)+60); };
+  window.bcaK87Go=function(force){ var a=document.getElementById('k87a').value, b=document.getElementById('k87b').value, m=mins(b)-mins(a), v=document.getElementById('k87v').value, go=document.getElementById('k87go');
+    if(!K87.who){ msg('Tap the client first.',1); return; }
+    if([30,45,60,75,90,120].indexOf(m)<0){ msg('Sessions can be 30, 45, 60, 75, 90 or 120 minutes.',1); return; }
+    var body={athleteId:K87.who, when:K87.day+'T'+a, minutes:m, kind:v==='Online'?'online':'in_person', weeks:+document.getElementById('k87w').value, place:v==='Online'?'':v, note:(document.getElementById('k87n').value||'').trim(), tell:K87.tell};
+    if(force) body.allowClash=true;
+    try{ localStorage.setItem('bcaBkPlace', v); }catch(e){}
+    go.disabled=true; msg('Booking…');
+    bcaApiPost('/coach/bookings',body).then(function(r){ go.disabled=false;
+      if(r.__status===409){ var el=document.getElementById('c59m'); el.className='m err'; el.innerHTML=esc(r.message)+' <button class="k87-anyway" onclick="bcaK87Go(true)">Book anyway</button>'; return; }
+      if(r.__status!==200){ msg((r.errors&&r.errors.join(' '))||r.message||'Could not book.',1); return; }
+      msg(r.message||'Booked.'); setTimeout(function(){ bcaK59Close(); load(true).then(draw); },1100);
+    }).catch(function(){ go.disabled=false; msg('No connection - nothing booked.',1); });
+  };
   function k80Edit(e){ var cur=(mins(e.end)-mins(e.start));
     return '<div class="k80"><p class="k80-l">Length</p><div class="k80-c">'+[30,45,60,90].map(function(n){ return '<button class="'+(n===cur?'on':'')+'" onclick="bcaK80Len(\''+esc(e.bookingId)+'\','+n+')">'+n+' min</button>'; }).join('')+'</div>'+
       '<p class="k80-l">Move to</p><div class="k80-m"><input type="date" id="k80d" value="'+esc(e.date)+'"><input type="time" id="k80t" step="900" value="'+esc(e.start)+'"><button onclick="bcaK80Move(\''+esc(e.bookingId)+'\')">Move</button></div>'+
-      '<p class="hint">The family gets a message straight away. Package hours update by themselves (90 min uses 1.5 hours).</p>'+
+      k87Tell('change')+'<p class="hint">Package hours update by themselves (90 min uses 1.5 hours).</p>'+
       (e.kind!=='request'?'<div class="bt"><button onclick="bcaK80Cancel(\''+esc(e.bookingId)+'\')">Cancel booking</button></div>':'')+'</div>'; }
-  function k80Send(body){ msg('Saving…'); return bcaApiPost('/coach/bookings/amend',body).then(function(r){ if(r.__status===200){ msg(r.message||'Changed.'); setTimeout(function(){ bcaK59Close(); load(true).then(draw); },1100); } else msg(r.message||'Could not change it.',1); }); }
+  function k80Send(body){ body.tell=K87.tell; msg('Saving…'); return bcaApiPost('/coach/bookings/amend',body).then(function(r){ if(r.__status===200){ msg(r.message||'Changed.'); setTimeout(function(){ bcaK59Close(); load(true).then(draw); },1100); } else msg(r.message||'Could not change it.',1); }); }
   window.bcaK80Len=function(id,n){ k80Send({bookingId:id,minutes:n}); };
   window.bcaK80Move=function(id){ var d=(document.getElementById('k80d')||{}).value, t=(document.getElementById('k80t')||{}).value; if(!d||!t){ msg('Pick a date and time.',1); return; } k80Send({bookingId:id,when:d+'T'+t}); };
-  window.bcaK80Cancel=function(id){ if(!confirm('Cancel this booking? The family will be told.')) return; bcaApiPost('/coach/bookings/cancel',{bookingId:id}).then(function(r){ msg(r.message||'Cancelled.'); setTimeout(function(){ bcaK59Close(); load(true).then(draw); },900); }); };
+  window.bcaK80Cancel=function(id){ if(!confirm(K87.tell?'Cancel this booking? The family will be told.':'Cancel this booking quietly (no message to the family)?')) return; bcaApiPost('/coach/bookings/cancel',{bookingId:id,tell:K87.tell}).then(function(r){ msg(r.message||'Cancelled.'); setTimeout(function(){ bcaK59Close(); load(true).then(draw); },900); }); };
   window.bcaK59Ev=function(i){
     var e=(K.data.events||[])[i]; if(!e) return; var mine=e.coachSub===K.data.me, h='';
     if(e.kind==='booking'||e.kind==='request'){
@@ -15668,7 +15720,8 @@ nav.bt-bar .bt-book .bt-bk-ic{width:42px;height:42px;border-radius:50%;backgroun
       if(cl) h+='<div class="bt"><button class="ok" onclick="bcaK64Edit(\''+esc(cl.id)+'\')">Edit class</button><button onclick="bcaK64Rm(\''+esc(cl.id)+'\','+e.booked+')">Remove class</button></div>';
     } else if(e.kind==='open'){
       var rule=mine?ruleOf(e.ruleId):null;
-      h='<h4>Available: '+esc(e.title)+'</h4><p>'+esc(nice(e.date))+' &middot; '+esc(e.start)+' to '+esc(e.end)+'</p><p>'+esc(e.sub)+' &middot; '+esc(e.price)+' &middot; '+esc(cname(e.coachSub))+(e.oneOff?'':' &middot; every '+esc(wday(e.date)))+'</p>';
+      h='<h4>Available: '+esc(e.title)+'</h4><p>'+esc(nice(e.date))+' &middot; '+esc(e.start)+' to '+esc(e.end)+'</p><p>'+esc(e.sub)+' &middot; '+esc(e.price)+' &middot; '+esc(cname(e.coachSub))+(e.oneOff?'':' &middot; every '+esc(wday(e.date)))+'</p>'+
+        (mine?'<button type="button" class="k87-book" onclick="bcaK87New(\''+esc(e.date)+'\',\''+esc(e.start)+'\')">&#128197; Book a client in this time</button>':'');
       if(mine&&rule){ K.edit={kind:'rule', id:e.ruleId, date:e.date, oneOff:e.oneOff};
         h+='<div class="g2"><div><label for="c59a">From</label><select id="c59a">'+opts(times(),e.start)+'</select></div><div><label for="c59b">To</label><select id="c59b">'+opts(times(),e.end)+'</select></div></div>'+
           '<div class="bt"><button class="ok" onclick="bcaK59Move()">Save times'+(e.oneOff?'':' (every '+esc(wday(e.date))+')')+'</button></div>'+
@@ -15679,6 +15732,8 @@ nav.bt-bar .bt-book .bt-bk-ic{width:42px;height:42px;border-radius:50%;backgroun
       var held=/^Held: /.test(e.title||'');
       h='<h4>'+(held?'&#128274; '+esc(e.title):'Busy'+(e.title&&e.title!=='Blocked'&&e.title!=='Not available'?': '+esc(e.title):''))+'</h4><p>'+esc(nice(e.date))+(e.allDay?', all day':' &middot; '+esc(e.start)+' to '+esc(e.end))+' &middot; '+esc(cname(e.coachSub))+'</p>'+
         (e.weekly?'<p>Every '+esc(wday(e.date))+' until '+esc(nice(e.until))+'.</p>':'');
+      if(mine&&held&&!e.allDay){ var hn=(e.title||'').replace(/^Held:\s*/,''), wl=e.weekly&&e.until?Math.min(16,Math.floor((dt(e.until)-dt(e.date))/6048e5)+1):1;
+        h+='<button type="button" class="k87-book" onclick="bcaK87New(\''+esc(e.date)+'\',\''+esc(e.start)+'\',{end:\''+esc(e.end)+'\',q:\''+esc(hn.replace(/[\'\\\\]/g,''))+'\',weeks:'+wl+',tell:true})">&#128197; Book '+esc(hn)+' in'+(e.weekly?' every '+esc(wday(e.date)):'')+'<small>turns this held time into real sessions &ndash; the family gets the booking in the app, by message and email</small></button>'; }
       if(mine){ K.edit={kind:'block', id:e.blockId, date:e.date};
         h+=(e.allDay?'':'<div class="g2"><div><label for="c59a">From</label><select id="c59a">'+opts(times(),e.start)+'</select></div><div><label for="c59b">To</label><select id="c59b">'+opts(times(),e.end)+'</select></div></div>'+
           '<div class="bt"><button class="ok" onclick="bcaK59Move()">Save times</button></div>')+
@@ -15775,6 +15830,7 @@ nav.bt-bar .bt-book .bt-bk-ic{width:42px;height:42px;border-radius:50%;backgroun
     var SH={tennis:'Tennis',speed:'Speed',fitness:'Fitness',online:'Online',assessment:'Assessment'}, keys=Object.keys(svc), first=keys[0]||'tennis', df=defFor(first);
     K.add={day:day, mode:'open', svc:first, svcs:[first], rep:false, allDay:false};
     sheet('<h4>'+esc(nice(day))+'</h4>'+
+      '<button type="button" class="k87-book" onclick="bcaK87New(\''+day+'\',document.getElementById(\'c59a\')?document.getElementById(\'c59a\').value:\''+st+'\')">&#128197; Book a client<small>pick who, done &ndash; like your phone diary</small></button>'+
       '<div class="big"><button id="c59t1" class="on av" onclick="bcaK59Mode(\'open\')">&#9989; Available<small>1:1 sessions</small></button><button id="c59t2" class="bz" onclick="bcaK59Mode(\'block\')">&#9940; Busy<small>nobody can book</small></button></div>'+
       '<button type="button" class="k64-cls k71-hold" onclick="bcaK71New(\''+day+'\',document.getElementById(\'c59a\').value)">&#128274; Hold this time for a client<small>keeps their regular slot every week, even before they&rsquo;re in the app</small></button>'+
       '<button type="button" class="k64-cls" onclick="bcaK64New(\''+day+'\',document.getElementById(\'c59a\').value)">&#128101; Add a class here<small>a group class, sold as a block of weeks</small></button>'+
@@ -16040,5 +16096,106 @@ window.bcaScrBook=function(id,btn){
 };
 </script>
 <style id="bca-p85-css">.sf-alt{font-size:.9rem;color:#cfcbb8;margin:10px 0 0;line-height:1.5}.sf-alt a{color:var(--yellow);font-weight:700}</style>
+<script id="bca-p88-js">
+/* v88: a clean, grouped athlete list - age, boy/girl, sport, one status, filters that work */
+(function(){
+  var A=window.A88={q:'',who:'all',st:'any'};
+  var ST=[['flag','Check first'],['confirm','Plan to confirm'],['new','To screen'],['retest','Retest due'],['grow','Growing fast']];
+  function E(x){ return bcaEsc(x==null?'':String(x)); }
+  function age(a){ var n=(typeof a.age==='number')?a.age:(typeof bcaAgeOf==='function'?bcaAgeOf(a):null); return n==null||isNaN(n)?null:n; }
+  function adult(a){ var n=age(a); return /adult/i.test(a.ageGroup||'')||(n!=null&&n>=18); }
+  function grpKey(a){ if(adult(a)) return 'Adults'; var g=String(a.ageGroup||'').toUpperCase(); if(/^U\d+/.test(g)) return g; var n=age(a); if(n!=null){ var u=n+1; if(u%2) u++; return 'U'+u; } return 'No age yet'; }
+  function grpOrd(k){ if(k==='Adults') return 900; if(k==='No age yet') return 999; var n=parseInt(k.slice(1),10); return isNaN(n)?950:n; }
+  function sexTxt(a){ var x=a.sex; if(x!=='M'&&x!=='F') return ''; return adult(a)?(x==='M'?'Male':'Female'):(x==='M'?'Boy':'Girl'); }
+  function sport(a){ var s=String(a.sportFocus||(typeof bcaSportOf==='function'?bcaSportOf(a):'')||'').toLowerCase(); return s; }
+  function cap(s){ return s?s.charAt(0).toUpperCase()+s.slice(1):''; }
+  function states(a){ try{ return bcaHqStates(a); }catch(e){ return ['ok']; } }
+  function main(a){ try{ return bcaHqMain(a); }catch(e){ return 'ok'; } }
+  function okWho(a){ var w=A.who; if(w==='jun') return !adult(a); if(w==='adu') return adult(a); if(w==='boy') return a.sex==='M'; if(w==='girl') return a.sex==='F'; return true; }
+  function okSt(a){ return A.st==='any'||states(a).indexOf(A.st)>=0; }
+  function okQ(a){ var q=A.q.trim().toLowerCase(); if(!q) return true; return [a.firstName,a.lastName,a.ageGroup,sport(a),a.squad,a.coachName].join(' ').toLowerCase().indexOf(q)>=0; }
+  function row(a,dup){
+    var m=main(a), c=(BCA_HQ_ST[m]||['#5BE38A'])[0], lab=(BCA_HQ_ST[m]||['','On track'])[1], n=age(a), sp=sport(a), ic=(typeof BCA_QI!=='undefined'&&BCA_QI.sport[sp])||'';
+    var meta=[n!=null?n+' yrs':'', sexTxt(a), sp?cap(sp):''].filter(Boolean).join(' &middot; ');
+    var tags=(dup?'<em class="a88-t dup">Duplicate?</em>':'')+(a.status==='pending'?'<em class="a88-t">Invite pending</em>':'')+(a.squad?'<em class="a88-t sq">Squad '+E(a.squad)+'</em>':'');
+    var quiet=(m==='ok'||m==='quiet');
+    return '<button type="button" class="a88-r" onclick="bcaCoachOpen(\''+E(a.athleteId)+'\')">'+bcaHqAv(a.firstName,c,42,ic)+
+      '<span class="a88-m"><b>'+E(a.firstName||'Athlete')+(a.lastName?' <span>'+E(a.lastName)+'</span>':'')+'</b><small>'+(meta||'<i>Add age &amp; boy/girl</i>')+'</small>'+(tags?'<span class="a88-tg">'+tags+'</span>':'')+'</span>'+
+      '<span class="a88-s'+(quiet?' q':'')+'" style="--c:'+c+'">'+E(lab)+'</span></button>';
+  }
+  function chip(k,t,n,cur,fn,col){ return '<button type="button" class="'+(cur===k?'on':'')+'"'+(col?' style="--c:'+col+'"':'')+' onclick="'+fn+'(\''+k+'\')">'+t+(n!=null?' <small>'+n+'</small>':'')+'</button>'; }
+  function draw(){
+    var pane=document.querySelector('#coPanes .co-pane[data-t="athletes"]'); if(!pane) return;
+    var card=pane.querySelector('.my-res'); if(!card){ card=document.createElement('div'); card.className='my-res'; pane.appendChild(card); }
+    var base=(bcaCoach.athletes||[]).filter(function(a){ return typeof bcaWhoOk!=='function'||bcaWhoOk(a); });
+    var jun=base.filter(function(a){ return !adult(a); }).length, adu=base.length-jun;
+    var inWho=base.filter(okWho), cnt={}; inWho.forEach(function(a){ states(a).forEach(function(k){ cnt[k]=(cnt[k]||0)+1; }); });
+    var list=inWho.filter(okSt).filter(okQ);
+    var nm={}; base.forEach(function(a){ var k=((a.firstName||'')+' '+(a.lastName||'')).trim().toLowerCase(); nm[k]=(nm[k]||0)+1; });
+    var coaches={}; base.forEach(function(a){ if(a.coachSub) coaches[a.coachSub]=1; });
+    var G={}; list.forEach(function(a){ var k=grpKey(a); (G[k]=G[k]||[]).push(a); });
+    var keys=Object.keys(G).sort(function(x,y){ return grpOrd(x)-grpOrd(y); });
+    var h='<div class="a88-hd"><h3>YOUR <span>ATHLETES</span></h3><p>'+base.length+' athlete'+(base.length===1?'':'s')+' &middot; '+jun+' junior'+(jun===1?'':'s')+' &middot; '+adu+' adult'+(adu===1?'':'s')+'</p></div>'+
+      '<label class="a88-q"><span aria-hidden="true">&#128269;</span><input type="search" id="a88q" placeholder="Search name, sport or squad" autocomplete="off" value="'+E(A.q)+'" oninput="A88.q=this.value;A88.list()"></label>'+
+      (Object.keys(coaches).length>1&&typeof bcaWhoFilter==='function'?bcaWhoFilter(bcaCoach.athletes||[]):'')+
+      '<div class="a88-f">'+chip('all','All',base.length,A.who,'A88.w')+chip('jun','Juniors',jun,A.who,'A88.w')+chip('adu','Adults',adu,A.who,'A88.w')+
+        chip('boy','Boys',base.filter(function(a){ return a.sex==='M'&&!adult(a); }).length,A.who,'A88.w')+chip('girl','Girls',base.filter(function(a){ return a.sex==='F'&&!adult(a); }).length,A.who,'A88.w')+'</div>'+
+      '<div class="a88-f st"><span class="a88-l">Needs you</span>'+chip('any','Everyone',null,A.st,'A88.s')+ST.filter(function(x){ return cnt[x[0]]; }).map(function(x){ return chip(x[0],x[1],cnt[x[0]],A.st,'A88.s',BCA_HQ_ST[x[0]][0]); }).join('')+'</div>'+
+      '<div id="a88L">'+body(keys,G,nm)+'</div>';
+    card.className='my-res a88'; card.innerHTML=h;
+  }
+  function body(keys,G,nm){
+    if(!keys.length) return '<p class="a88-none">No athletes match. <button type="button" onclick="A88.reset()">Show everyone</button></p>';
+    return keys.map(function(k){ var L=G[k].sort(function(x,y){ return String(x.firstName||'').localeCompare(String(y.firstName||''))||String(x.lastName||'').localeCompare(String(y.lastName||'')); });
+      var b=L.filter(function(a){ return a.sex==='M'; }).length, g=L.filter(function(a){ return a.sex==='F'; }).length;
+      return '<section class="a88-g"><h4>'+E(k)+' <small>'+L.length+(b||g?' &middot; '+(b?b+(k==='Adults'?' male':' boys'):'')+(b&&g?', ':'')+(g?g+(k==='Adults'?' female':' girls'):''):'')+'</small></h4>'+
+        L.map(function(a){ return row(a, nm[((a.firstName||'')+' '+(a.lastName||'')).trim().toLowerCase()]>1); }).join('')+'</section>'; }).join('');
+  }
+  A.list=function(){ var el=document.getElementById('a88L'); if(!el){ draw(); return; }
+    var base=(bcaCoach.athletes||[]).filter(function(a){ return typeof bcaWhoOk!=='function'||bcaWhoOk(a); });
+    var nm={}; base.forEach(function(a){ var k=((a.firstName||'')+' '+(a.lastName||'')).trim().toLowerCase(); nm[k]=(nm[k]||0)+1; });
+    var G={}; base.filter(okWho).filter(okSt).filter(okQ).forEach(function(a){ var k=grpKey(a); (G[k]=G[k]||[]).push(a); });
+    el.innerHTML=body(Object.keys(G).sort(function(x,y){ return grpOrd(x)-grpOrd(y); }),G,nm); };
+  A.w=function(k){ A.who=k; A.st='any'; draw(); };
+  A.s=function(k){ A.st=k; draw(); };
+  A.reset=function(){ A.who='all'; A.st='any'; A.q=''; draw(); };
+  window.bcaHqAthletes=function(){ draw(); };
+  bcaHqAthletes=window.bcaHqAthletes;
+  if(document.querySelector('#coPanes .co-pane[data-t="athletes"]')) draw();
+
+  /* boy / girl on the athlete's profile */
+  if(typeof bcaCoachDetailsHtml==='function'){ var od=bcaCoachDetailsHtml;
+    bcaCoachDetailsHtml=function(d){ var a=bcaCoach.current||{}, x=a.sex, ad=adult(a);
+      return '<div class="a88-sex"><span>'+(ad?'Sex':'Boy or girl')+'</span><button type="button" class="'+(x==='M'?'on':'')+'" onclick="A88.sex(\'M\',this)">'+(ad?'Male':'Boy')+'</button><button type="button" class="'+(x==='F'?'on':'')+'" onclick="A88.sex(\'F\',this)">'+(ad?'Female':'Girl')+'</button><small id="a88sm"></small></div>'+od.apply(this,arguments); };
+  }
+  A.sex=function(v,btn){ var a=bcaCoach.current; if(!a) return; var nv=a.sex===v?'':v, m=document.getElementById('a88sm');
+    bcaApiPost('/coach/athletes/'+encodeURIComponent(a.athleteId)+'/name',{sex:nv}).then(function(r){
+      if(r.__status!==200){ if(m) m.textContent=r.message||'Could not save.'; return; }
+      a.sex=nv||null; (bcaCoach.athletes||[]).forEach(function(x){ if(x.athleteId===a.athleteId) x.sex=a.sex; });
+      btn.parentNode.querySelectorAll('button').forEach(function(b){ b.classList.remove('on'); }); if(nv) btn.classList.add('on'); if(m) m.textContent='Saved'; });
+  };
+})();
+</script>
+<style id="bca-p88-css">
+.a88-hd h3{margin-bottom:2px}.a88-hd p{margin:0 0 12px;color:#a9a698;font:600 13px 'DM Sans',sans-serif}
+.a88-q{display:flex;align-items:center;gap:8px;background:#151513;border:1px solid #2e2e2b;border-radius:14px;padding:0 12px;margin:0 0 10px}.a88-q input{flex:1;background:transparent;border:0;color:#fff;min-height:46px;font:600 15px 'DM Sans',sans-serif;outline:none}
+.a88-f{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 8px;padding-bottom:2px}.a88-f::-webkit-scrollbar{display:none}
+.a88-f button{flex:none;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid #33332f;background:#1b1b19;color:#d8d6cc;font:700 13px 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap}
+.a88-f button small{opacity:.65;font-weight:700;margin-left:3px}.a88-f button.on{background:#FFE000;color:#111;border-color:#FFE000}.a88-f button.on small{opacity:.8}
+.a88-f.st button{border-color:color-mix(in srgb,var(--c,#555) 45%,#33332f)}.a88-f.st button.on{background:var(--c,#FFE000);border-color:var(--c,#FFE000);color:#111}
+.a88-l{flex:none;align-self:center;color:#8f8c80;font:800 10.5px 'DM Sans',sans-serif;letter-spacing:1.2px;text-transform:uppercase;margin-right:2px}
+.a88-g{margin:16px 0 0}.a88-g h4{margin:0 0 8px;font:900 italic 20px/1 'Barlow Condensed','DM Sans',sans-serif;letter-spacing:.5px;color:#FFE000;text-transform:uppercase;display:flex;align-items:baseline;gap:8px;border-bottom:1px solid #2a2a27;padding-bottom:6px}
+.a88-g h4 small{font:600 12px 'DM Sans',sans-serif;color:#a9a698;text-transform:none;font-style:normal;letter-spacing:0}
+.a88-r{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#151513;border:1px solid #242421;border-radius:14px;padding:10px 12px;margin:0 0 6px;color:#fff;cursor:pointer}
+.a88-r:active{background:#1d1d1a}.a88-r .hq-av{box-shadow:0 0 0 2px var(--c)}
+.a88-m{flex:1;min-width:0;display:block}.a88-m b{display:block;font:800 16px 'DM Sans',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.a88-m b span{font-weight:500;color:#a9a698}
+.a88-m small{display:block;color:#a9a698;font:600 12.5px 'DM Sans',sans-serif;margin-top:2px}.a88-m small i{color:#6f6d66;font-style:normal}
+.a88-tg{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}.a88-t{font:800 10px 'DM Sans',sans-serif;letter-spacing:.6px;text-transform:uppercase;font-style:normal;padding:2px 7px;border-radius:6px;background:#26261f;color:#cfcdc2}.a88-t.dup{background:#3a1f14;color:#FF9A3C}.a88-t.sq{background:#1f2630;color:#8cc4ff}
+.a88-s{flex:none;font:800 10.5px 'DM Sans',sans-serif;letter-spacing:.8px;text-transform:uppercase;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 12%,transparent);border-radius:999px;padding:5px 9px}
+.a88-s.q{border:0;background:none;color:#6f6d66;padding:0}
+.a88-none{color:#a9a698;font:600 14px 'DM Sans',sans-serif;margin:18px 0}.a88-none button{background:none;border:0;color:#FFE000;font-weight:800;text-decoration:underline;cursor:pointer}
+.a88-sex{display:flex;align-items:center;gap:8px;margin:0 0 12px;flex-wrap:wrap}.a88-sex span{color:#a9a698;font:800 11px 'DM Sans',sans-serif;letter-spacing:1.2px;text-transform:uppercase;margin-right:4px}
+.a88-sex button{min-height:36px;padding:0 16px;border-radius:999px;border:1px solid #33332f;background:#1b1b19;color:#ddd;font:700 14px 'DM Sans',sans-serif;cursor:pointer}.a88-sex button.on{background:#FFE000;color:#111;border-color:#FFE000}.a88-sex small{color:#7be495;font-weight:700}
+</style>
 </body>
 </html>
